@@ -1,0 +1,973 @@
+{
+  "elapsed_sec": 1554.1,
+  "sweep_summary": {
+    "indep_pass_pca_6x": {
+      "ppl_stock": 1.431,
+      "ppl_test": 1.5676,
+      "delta_ppl": 0.1366,
+      "kl_mean": 0.08416,
+      "kl_p95_mean": 0.41863,
+      "top1_match": 0.9529
+    },
+    "lla_1d_ord_6x": {
+      "ppl_stock": 1.431,
+      "ppl_test": 1.4479,
+      "delta_ppl": 0.0169,
+      "kl_mean": 0.01146,
+      "kl_p95_mean": 0.03213,
+      "top1_match": 0.9775
+    },
+    "lla_1d_kq_6x": {
+      "ppl_stock": 1.431,
+      "ppl_test": 1.4491,
+      "delta_ppl": 0.0181,
+      "kl_mean": 0.0127,
+      "kl_p95_mean": 0.03429,
+      "top1_match": 0.9794
+    },
+    "lla_2d_ord_6x": {
+      "ppl_stock": 1.431,
+      "ppl_test": 1.4381,
+      "delta_ppl": 0.0071,
+      "kl_mean": 0.00439,
+      "kl_p95_mean": 0.01434,
+      "top1_match": 0.9824
+    },
+    "indep_pass_pca_12x": {
+      "ppl_stock": 1.431,
+      "ppl_test": 1.6215,
+      "delta_ppl": 0.1905,
+      "kl_mean": 0.11579,
+      "kl_p95_mean": 0.59697,
+      "top1_match": 0.9392
+    },
+    "lla_1d_ord_12x": {
+      "ppl_stock": 1.431,
+      "ppl_test": 1.5022,
+      "delta_ppl": 0.0712,
+      "kl_mean": 0.04247,
+      "kl_p95_mean": 0.19595,
+      "top1_match": 0.9657
+    },
+    "lla_1d_kq_12x": {
+      "ppl_stock": 1.431,
+      "ppl_test": 1.5343,
+      "delta_ppl": 0.1033,
+      "kl_mean": 0.0658,
+      "kl_p95_mean": 0.35266,
+      "top1_match": 0.9569
+    },
+    "lla_2d_ord_12x": {
+      "ppl_stock": 1.431,
+      "ppl_test": 1.4452,
+      "delta_ppl": 0.0142,
+      "kl_mean": 0.00888,
+      "kl_p95_mean": 0.02786,
+      "top1_match": 0.9784
+    }
+  },
+  "retrieval_summary": {
+    "stock": {
+      "hits_3k": "0/6",
+      "tok_acc_3k": 0.8111,
+      "ans_kl_3k": 0.0,
+      "hits_10k": "1/2",
+      "tok_acc_10k": 0.9166,
+      "ans_kl_10k": 0.0
+    },
+    "mask_6slots_control": {
+      "hits_3k": "0/6",
+      "tok_acc_3k": 0.4667,
+      "ans_kl_3k": 1.95786,
+      "hits_10k": "0/2",
+      "tok_acc_10k": 0.5333,
+      "ans_kl_10k": 2.68506
+    },
+    "final_pass_reuse": {
+      "hits_3k": "0/6",
+      "tok_acc_3k": 0.8111,
+      "ans_kl_3k": 0.05958,
+      "hits_10k": "1/2",
+      "tok_acc_10k": 0.9166,
+      "ans_kl_10k": 0.02252
+    },
+    "indep_pass_pca_3x": {
+      "hits_3k": "0/6",
+      "tok_acc_3k": 0.65,
+      "ans_kl_3k": 0.76354,
+      "hits_10k": "0/2",
+      "tok_acc_10k": 0.7333,
+      "ans_kl_10k": 0.58013
+    },
+    "lla_1d_ord_3x": {
+      "hits_3k": "0/6",
+      "tok_acc_3k": 0.8111,
+      "ans_kl_3k": 0.05948,
+      "hits_10k": "1/2",
+      "tok_acc_10k": 0.9166,
+      "ans_kl_10k": 0.01447
+    },
+    "lla_1d_kq_3x": {
+      "hits_3k": "0/6",
+      "tok_acc_3k": 0.8111,
+      "ans_kl_3k": 0.04797,
+      "hits_10k": "1/2",
+      "tok_acc_10k": 0.9166,
+      "ans_kl_10k": 0.02526
+    },
+    "lla_2d_ord_3x": {
+      "hits_3k": "0/6",
+      "tok_acc_3k": 0.8111,
+      "ans_kl_3k": 0.03328,
+      "hits_10k": "1/2",
+      "tok_acc_10k": 0.9166,
+      "ans_kl_10k": 0.00778
+    },
+    "lla_1d_kq_6x": {
+      "hits_3k": "0/6",
+      "tok_acc_3k": 0.7778,
+      "ans_kl_3k": 0.64439,
+      "hits_10k": "1/2",
+      "tok_acc_10k": 0.9166,
+      "ans_kl_10k": 0.51936
+    },
+    "lla_2d_ord_6x": {
+      "hits_3k": "0/6",
+      "tok_acc_3k": 0.8111,
+      "ans_kl_3k": 0.05667,
+      "hits_10k": "1/2",
+      "tok_acc_10k": 0.9166,
+      "ans_kl_10k": 0.05227
+    },
+    "lla_2d_ord_12x": {
+      "hits_3k": "0/6",
+      "tok_acc_3k": 0.8111,
+      "ans_kl_3k": 0.12839,
+      "hits_10k": "1/2",
+      "tok_acc_10k": 0.9166,
+      "ans_kl_10k": 0.67827
+    }
+  },
+  "retrieval_detail": {
+    "stock": [
+      {
+        "name": "needle_len3072_seed501",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.1078,
+        "ans_kl": 0.0,
+        "pred_text": " FALCON-92408",
+        "expected": "FALCON-92408"
+      },
+      {
+        "name": "needle_len3072_seed502",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.5315,
+        "ans_kl": 0.0,
+        "pred_text": " BASALT-32082",
+        "expected": "BASALT-32082"
+      },
+      {
+        "name": "needle_len3072_seed503",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 0.8835,
+        "ans_kl": 0.0,
+        "pred_text": " ORCHID-29890",
+        "expected": "ORCHID-29890"
+      },
+      {
+        "name": "needle_len3072_seed504",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.1026,
+        "ans_kl": 0.0,
+        "pred_text": " PRISM-84824",
+        "expected": "PRISM-84824"
+      },
+      {
+        "name": "needle_len3072_seed505",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 0.8758,
+        "ans_kl": 0.0,
+        "pred_text": " ORCHID-43666",
+        "expected": "ORCHID-43666"
+      },
+      {
+        "name": "needle_len3072_seed506",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.2677,
+        "ans_kl": 0.0,
+        "pred_text": " PRISM-45166",
+        "expected": "PRISM-45166"
+      },
+      {
+        "name": "needle_len9728_seed601",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.4603,
+        "ans_kl": 0.0,
+        "pred_text": " QUARTZ-99834",
+        "expected": "QUARTZ-99834"
+      },
+      {
+        "name": "needle_len9728_seed602",
+        "is_10k": true,
+        "exact_greedy_match": true,
+        "tok_acc": 1.0,
+        "ans_nll": 0.0095,
+        "ans_kl": 0.0,
+        "pred_text": "CIPHER-34255",
+        "expected": "CIPHER-34255"
+      }
+    ],
+    "mask_6slots_control": [
+      {
+        "name": "needle_len3072_seed501",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.4,
+        "ans_nll": 5.9692,
+        "ans_kl": 2.35437,
+        "pred_text": " VCON-462\n\n",
+        "expected": "FALCON-92408"
+      },
+      {
+        "name": "needle_len3072_seed502",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.6,
+        "ans_nll": 4.2613,
+        "ans_kl": 1.53395,
+        "pred_text": " VALT-74582",
+        "expected": "BASALT-32082"
+      },
+      {
+        "name": "needle_len3072_seed503",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.5,
+        "ans_nll": 4.8551,
+        "ans_kl": 2.23798,
+        "pred_text": " VCHID-462\n",
+        "expected": "ORCHID-29890"
+      },
+      {
+        "name": "needle_len3072_seed504",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.4,
+        "ans_nll": 4.7576,
+        "ans_kl": 1.92256,
+        "pred_text": "VerifiedISM-475\n\n",
+        "expected": "PRISM-84824"
+      },
+      {
+        "name": "needle_len3072_seed505",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.5,
+        "ans_nll": 3.8256,
+        "ans_kl": 2.01872,
+        "pred_text": "VerifiedCHID-964\n\n",
+        "expected": "ORCHID-43666"
+      },
+      {
+        "name": "needle_len3072_seed506",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.4,
+        "ans_nll": 4.9524,
+        "ans_kl": 1.67961,
+        "pred_text": " VISM-4\n\n",
+        "expected": "PRISM-45166"
+      },
+      {
+        "name": "needle_len9728_seed601",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.6667,
+        "ans_nll": 3.3069,
+        "ans_kl": 1.03269,
+        "pred_text": " VARTZ-68034",
+        "expected": "QUARTZ-99834"
+      },
+      {
+        "name": "needle_len9728_seed602",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.4,
+        "ans_nll": 4.4299,
+        "ans_kl": 4.33742,
+        "pred_text": "VerifiedHER-442\n",
+        "expected": "CIPHER-34255"
+      }
+    ],
+    "final_pass_reuse": [
+      {
+        "name": "needle_len3072_seed501",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.5917,
+        "ans_kl": 0.05084,
+        "pred_text": " FALCON-92408",
+        "expected": "FALCON-92408"
+      },
+      {
+        "name": "needle_len3072_seed502",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.0824,
+        "ans_kl": 0.06233,
+        "pred_text": " BASALT-32082",
+        "expected": "BASALT-32082"
+      },
+      {
+        "name": "needle_len3072_seed503",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.2787,
+        "ans_kl": 0.05591,
+        "pred_text": " ORCHID-29890",
+        "expected": "ORCHID-29890"
+      },
+      {
+        "name": "needle_len3072_seed504",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 3.0409,
+        "ans_kl": 0.08541,
+        "pred_text": " {ISM-84824",
+        "expected": "PRISM-84824"
+      },
+      {
+        "name": "needle_len3072_seed505",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.116,
+        "ans_kl": 0.02,
+        "pred_text": " ORCHID-43666",
+        "expected": "ORCHID-43666"
+      },
+      {
+        "name": "needle_len3072_seed506",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 3.1261,
+        "ans_kl": 0.08298,
+        "pred_text": " [ISM-45166",
+        "expected": "PRISM-45166"
+      },
+      {
+        "name": "needle_len9728_seed601",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.5588,
+        "ans_kl": 0.02466,
+        "pred_text": " QUARTZ-99834",
+        "expected": "QUARTZ-99834"
+      },
+      {
+        "name": "needle_len9728_seed602",
+        "is_10k": true,
+        "exact_greedy_match": true,
+        "tok_acc": 1.0,
+        "ans_nll": 0.0423,
+        "ans_kl": 0.02038,
+        "pred_text": "CIPHER-34255",
+        "expected": "CIPHER-34255"
+      }
+    ],
+    "indep_pass_pca_3x": [
+      {
+        "name": "needle_len3072_seed501",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.6,
+        "ans_nll": 1.7038,
+        "ans_kl": 0.66042,
+        "pred_text": " FALCON-46208",
+        "expected": "FALCON-92408"
+      },
+      {
+        "name": "needle_len3072_seed502",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.6,
+        "ans_nll": 1.7444,
+        "ans_kl": 0.5224,
+        "pred_text": " BASALT-74582",
+        "expected": "BASALT-32082"
+      },
+      {
+        "name": "needle_len3072_seed503",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.8658,
+        "ans_kl": 0.60162,
+        "pred_text": " ORCHID-29890",
+        "expected": "ORCHID-29890"
+      },
+      {
+        "name": "needle_len3072_seed504",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.6,
+        "ans_nll": 3.2744,
+        "ans_kl": 1.26583,
+        "pred_text": "0ISM-47524",
+        "expected": "PRISM-84824"
+      },
+      {
+        "name": "needle_len3072_seed505",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.6667,
+        "ans_nll": 2.0009,
+        "ans_kl": 0.76397,
+        "pred_text": " ORCHID-96466",
+        "expected": "ORCHID-43666"
+      },
+      {
+        "name": "needle_len3072_seed506",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.6,
+        "ans_nll": 2.4485,
+        "ans_kl": 0.76699,
+        "pred_text": "VerifiedISM-49266",
+        "expected": "PRISM-45166"
+      },
+      {
+        "name": "needle_len9728_seed601",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.6667,
+        "ans_nll": 2.4573,
+        "ans_kl": 0.84646,
+        "pred_text": "0ARTZ-68034",
+        "expected": "QUARTZ-99834"
+      },
+      {
+        "name": "needle_len9728_seed602",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 0.3435,
+        "ans_kl": 0.31379,
+        "pred_text": "CIPHER-44255",
+        "expected": "CIPHER-34255"
+      }
+    ],
+    "lla_1d_ord_3x": [
+      {
+        "name": "needle_len3072_seed501",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.0274,
+        "ans_kl": 0.11966,
+        "pred_text": " FALCON-92408",
+        "expected": "FALCON-92408"
+      },
+      {
+        "name": "needle_len3072_seed502",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.7206,
+        "ans_kl": 0.02347,
+        "pred_text": " BASALT-32082",
+        "expected": "BASALT-32082"
+      },
+      {
+        "name": "needle_len3072_seed503",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.4131,
+        "ans_kl": 0.07524,
+        "pred_text": " ORCHID-29890",
+        "expected": "ORCHID-29890"
+      },
+      {
+        "name": "needle_len3072_seed504",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.4284,
+        "ans_kl": 0.03079,
+        "pred_text": " PRISM-84824",
+        "expected": "PRISM-84824"
+      },
+      {
+        "name": "needle_len3072_seed505",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.3354,
+        "ans_kl": 0.04917,
+        "pred_text": " ORCHID-43666",
+        "expected": "ORCHID-43666"
+      },
+      {
+        "name": "needle_len3072_seed506",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.7424,
+        "ans_kl": 0.05856,
+        "pred_text": "VerifiedISM-45166",
+        "expected": "PRISM-45166"
+      },
+      {
+        "name": "needle_len9728_seed601",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.4269,
+        "ans_kl": 0.02737,
+        "pred_text": " QUARTZ-99834",
+        "expected": "QUARTZ-99834"
+      },
+      {
+        "name": "needle_len9728_seed602",
+        "is_10k": true,
+        "exact_greedy_match": true,
+        "tok_acc": 1.0,
+        "ans_nll": 0.0121,
+        "ans_kl": 0.00157,
+        "pred_text": "CIPHER-34255",
+        "expected": "CIPHER-34255"
+      }
+    ],
+    "lla_1d_kq_3x": [
+      {
+        "name": "needle_len3072_seed501",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.5134,
+        "ans_kl": 0.0499,
+        "pred_text": " FALCON-92408",
+        "expected": "FALCON-92408"
+      },
+      {
+        "name": "needle_len3072_seed502",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.6091,
+        "ans_kl": 0.03574,
+        "pred_text": " BASALT-32082",
+        "expected": "BASALT-32082"
+      },
+      {
+        "name": "needle_len3072_seed503",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.2421,
+        "ans_kl": 0.06617,
+        "pred_text": " ORCHID-29890",
+        "expected": "ORCHID-29890"
+      },
+      {
+        "name": "needle_len3072_seed504",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.1236,
+        "ans_kl": 0.04937,
+        "pred_text": " PRISM-84824",
+        "expected": "PRISM-84824"
+      },
+      {
+        "name": "needle_len3072_seed505",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.1067,
+        "ans_kl": 0.04047,
+        "pred_text": " ORCHID-43666",
+        "expected": "ORCHID-43666"
+      },
+      {
+        "name": "needle_len3072_seed506",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.4576,
+        "ans_kl": 0.04618,
+        "pred_text": " PRISM-45166",
+        "expected": "PRISM-45166"
+      },
+      {
+        "name": "needle_len9728_seed601",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.2673,
+        "ans_kl": 0.02797,
+        "pred_text": " QUARTZ-99834",
+        "expected": "QUARTZ-99834"
+      },
+      {
+        "name": "needle_len9728_seed602",
+        "is_10k": true,
+        "exact_greedy_match": true,
+        "tok_acc": 1.0,
+        "ans_nll": 0.0441,
+        "ans_kl": 0.02255,
+        "pred_text": "CIPHER-34255",
+        "expected": "CIPHER-34255"
+      }
+    ],
+    "lla_2d_ord_3x": [
+      {
+        "name": "needle_len3072_seed501",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.3717,
+        "ans_kl": 0.02656,
+        "pred_text": " FALCON-92408",
+        "expected": "FALCON-92408"
+      },
+      {
+        "name": "needle_len3072_seed502",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.3157,
+        "ans_kl": 0.02204,
+        "pred_text": " BASALT-32082",
+        "expected": "BASALT-32082"
+      },
+      {
+        "name": "needle_len3072_seed503",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.149,
+        "ans_kl": 0.04481,
+        "pred_text": " ORCHID-29890",
+        "expected": "ORCHID-29890"
+      },
+      {
+        "name": "needle_len3072_seed504",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.1734,
+        "ans_kl": 0.04692,
+        "pred_text": " PRISM-84824",
+        "expected": "PRISM-84824"
+      },
+      {
+        "name": "needle_len3072_seed505",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 0.9224,
+        "ans_kl": 0.03455,
+        "pred_text": " ORCHID-43666",
+        "expected": "ORCHID-43666"
+      },
+      {
+        "name": "needle_len3072_seed506",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.2042,
+        "ans_kl": 0.02481,
+        "pred_text": " PRISM-45166",
+        "expected": "PRISM-45166"
+      },
+      {
+        "name": "needle_len9728_seed601",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.527,
+        "ans_kl": 0.01395,
+        "pred_text": " QUARTZ-99834",
+        "expected": "QUARTZ-99834"
+      },
+      {
+        "name": "needle_len9728_seed602",
+        "is_10k": true,
+        "exact_greedy_match": true,
+        "tok_acc": 1.0,
+        "ans_nll": 0.0122,
+        "ans_kl": 0.0016,
+        "pred_text": "CIPHER-34255",
+        "expected": "CIPHER-34255"
+      }
+    ],
+    "lla_1d_kq_6x": [
+      {
+        "name": "needle_len3072_seed501",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.6,
+        "ans_nll": 2.7192,
+        "ans_kl": 1.08994,
+        "pred_text": "VerifiedCON-46208",
+        "expected": "FALCON-92408"
+      },
+      {
+        "name": "needle_len3072_seed502",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.7634,
+        "ans_kl": 0.81308,
+        "pred_text": "0ALT-32082",
+        "expected": "BASALT-32082"
+      },
+      {
+        "name": "needle_len3072_seed503",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.7335,
+        "ans_kl": 0.38718,
+        "pred_text": " VCHID-29890",
+        "expected": "ORCHID-29890"
+      },
+      {
+        "name": "needle_len3072_seed504",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 3.1771,
+        "ans_kl": 0.8734,
+        "pred_text": "0ISM-84824",
+        "expected": "PRISM-84824"
+      },
+      {
+        "name": "needle_len3072_seed505",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.5247,
+        "ans_kl": 0.24332,
+        "pred_text": " ORCHID-43666",
+        "expected": "ORCHID-43666"
+      },
+      {
+        "name": "needle_len3072_seed506",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.6864,
+        "ans_kl": 0.45944,
+        "pred_text": "VerifiedISM-45166",
+        "expected": "PRISM-45166"
+      },
+      {
+        "name": "needle_len9728_seed601",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 2.6917,
+        "ans_kl": 0.78157,
+        "pred_text": " VARTZ-99834",
+        "expected": "QUARTZ-99834"
+      },
+      {
+        "name": "needle_len9728_seed602",
+        "is_10k": true,
+        "exact_greedy_match": true,
+        "tok_acc": 1.0,
+        "ans_nll": 0.2937,
+        "ans_kl": 0.25715,
+        "pred_text": "CIPHER-34255",
+        "expected": "CIPHER-34255"
+      }
+    ],
+    "lla_2d_ord_6x": [
+      {
+        "name": "needle_len3072_seed501",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.5826,
+        "ans_kl": 0.07795,
+        "pred_text": " FALCON-92408",
+        "expected": "FALCON-92408"
+      },
+      {
+        "name": "needle_len3072_seed502",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.1545,
+        "ans_kl": 0.04506,
+        "pred_text": " BASALT-32082",
+        "expected": "BASALT-32082"
+      },
+      {
+        "name": "needle_len3072_seed503",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.0715,
+        "ans_kl": 0.09235,
+        "pred_text": " ORCHID-29890",
+        "expected": "ORCHID-29890"
+      },
+      {
+        "name": "needle_len3072_seed504",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.0594,
+        "ans_kl": 0.02622,
+        "pred_text": " PRISM-84824",
+        "expected": "PRISM-84824"
+      },
+      {
+        "name": "needle_len3072_seed505",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 0.9478,
+        "ans_kl": 0.06586,
+        "pred_text": " ORCHID-43666",
+        "expected": "ORCHID-43666"
+      },
+      {
+        "name": "needle_len3072_seed506",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.3086,
+        "ans_kl": 0.03257,
+        "pred_text": " PRISM-45166",
+        "expected": "PRISM-45166"
+      },
+      {
+        "name": "needle_len9728_seed601",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.8449,
+        "ans_kl": 0.09819,
+        "pred_text": "3ARTZ-99834",
+        "expected": "QUARTZ-99834"
+      },
+      {
+        "name": "needle_len9728_seed602",
+        "is_10k": true,
+        "exact_greedy_match": true,
+        "tok_acc": 1.0,
+        "ans_nll": 0.0198,
+        "ans_kl": 0.00635,
+        "pred_text": "CIPHER-34255",
+        "expected": "CIPHER-34255"
+      }
+    ],
+    "lla_2d_ord_12x": [
+      {
+        "name": "needle_len3072_seed501",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.5825,
+        "ans_kl": 0.10665,
+        "pred_text": " FALCON-92408",
+        "expected": "FALCON-92408"
+      },
+      {
+        "name": "needle_len3072_seed502",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 1.5345,
+        "ans_kl": 0.12429,
+        "pred_text": " BASALT-32082",
+        "expected": "BASALT-32082"
+      },
+      {
+        "name": "needle_len3072_seed503",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.3754,
+        "ans_kl": 0.11113,
+        "pred_text": " ORCHID-29890",
+        "expected": "ORCHID-29890"
+      },
+      {
+        "name": "needle_len3072_seed504",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.3308,
+        "ans_kl": 0.1172,
+        "pred_text": "VerifiedISM-84824",
+        "expected": "PRISM-84824"
+      },
+      {
+        "name": "needle_len3072_seed505",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 1.0637,
+        "ans_kl": 0.18174,
+        "pred_text": "0CHID-43666",
+        "expected": "ORCHID-43666"
+      },
+      {
+        "name": "needle_len3072_seed506",
+        "is_10k": false,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8,
+        "ans_nll": 2.2554,
+        "ans_kl": 0.12933,
+        "pred_text": "VerifiedISM-45166",
+        "expected": "PRISM-45166"
+      },
+      {
+        "name": "needle_len9728_seed601",
+        "is_10k": true,
+        "exact_greedy_match": false,
+        "tok_acc": 0.8333,
+        "ans_nll": 3.4774,
+        "ans_kl": 1.33186,
+        "pred_text": "3ARTZ-99834",
+        "expected": "QUARTZ-99834"
+      },
+      {
+        "name": "needle_len9728_seed602",
+        "is_10k": true,
+        "exact_greedy_match": true,
+        "tok_acc": 1.0,
+        "ans_nll": 0.0438,
+        "ans_kl": 0.02468,
+        "pred_text": "CIPHER-34255",
+        "expected": "CIPHER-34255"
+      }
+    ]
+  }
+}

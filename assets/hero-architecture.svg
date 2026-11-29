@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="inkling-arch-title inkling-arch-desc">
+  <title id="inkling-arch-title">Cross-Loop Latent KV Compression and Affine-Sink MLA Decode</title>
+  <desc id="inkling-arch-desc">Architecture diagram showing Inkling 2 Mini sealing three looped passes from physical layers 11 and 17 into one quantized cross-loop latent via KQ-SVD and serving it with an exact affine-sink MLA-absorbed Triton decode kernel.</desc>
+  <defs>
+    <style>
+      .bg { fill: #F6F1E7; }
+      .zone { fill: rgba(42,37,32,0.025); stroke: rgba(42,37,32,0.13); stroke-width: 1; }
+      .node-bg { fill: #FDFBF6; stroke: #2A2520; stroke-width: 1.1; }
+      .node-store { fill: #EFE8DA; stroke: #6B6156; stroke-width: 1.1; }
+      .node-focal { fill: rgba(212,91,56,0.09); stroke: #D45B38; stroke-width: 1.5; }
+      .paper-mask { fill: #F6F1E7; }
+      .tag-box { fill: #EFE8DA; stroke: #CFC4B2; stroke-width: 0.8; }
+      .tag-focal { fill: rgba(212,91,56,0.14); stroke: rgba(212,91,56,0.45); stroke-width: 0.8; }
+      .serif { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; fill: #2A2520; }
+      .sans { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #2A2520; font-weight: 600; }
+      .mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .eyebrow { font-size: 8.5px; letter-spacing: 0.16em; fill: #6B6156; font-weight: 500; }
+      .tag-txt { font-size: 7.5px; letter-spacing: 0.13em; fill: #6B6156; font-weight: 600; }
+      .tag-txt-focal { font-size: 7.5px; letter-spacing: 0.13em; fill: #B84423; font-weight: 600; }
+      .sub { font-size: 9.5px; fill: #6B6156; }
+      .sub-focal { font-size: 9.5px; fill: #8E3A22; font-weight: 500; }
+      .arr { fill: none; stroke: #6B6156; stroke-width: 1.25; }
+      .arr-focal { fill: none; stroke: #D45B38; stroke-width: 1.6; }
+      .arr-lbl { font-size: 8px; letter-spacing: 0.08em; fill: #6B6156; }
+      .arr-lbl-focal { font-size: 8px; letter-spacing: 0.08em; fill: #B84423; font-weight: 600; }
+      .rule { stroke: rgba(42,37,32,0.14); stroke-width: 1; }
+
+      /* Subtle editorial flow animation (GitHub-native CSS keyframes) */
+      .flow-overlay {
+        fill: none;
+        stroke: #D45B38;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-dasharray: 10 38;
+        stroke-dashoffset: 0;
+        opacity: 0.85;
+        animation: flowMove 3.6s linear infinite;
+      }
+      .pulse-ring {
+        fill: none;
+        stroke: #D45B38;
+        stroke-width: 1.2;
+        opacity: 0;
+        animation: softPulse 3.6s ease-out infinite;
+      }
+      @keyframes flowMove {
+        from { stroke-dashoffset: 48; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes softPulse {
+        0%, 100% { opacity: 0.0; }
+        45% { opacity: 0.45; }
+        70% { opacity: 0.12; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-overlay, .pulse-ring { animation: none; opacity: 0; }
+      }
+    </style>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.85" fill="rgba(42,37,32,0.09)"/>
+    </pattern>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6B6156"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D45B38"/>
+    </marker>
+  </defs>
+
+  <!-- Warm cream archival canvas + quiet dot paper -->
+  <rect class="bg" x="0" y="0" width="1000" height="500" rx="8"/>
+  <rect x="0" y="0" width="1000" height="500" rx="8" fill="url(#dot-grid)"/>
+
+  <!-- Header -->
+  <text class="mono eyebrow" x="36" y="28">INKLING-2-MINI · ZERO ROPE · 75% OF FULL KV IN 2 LOOPED LAYERS</text>
+  <text class="serif" x="36" y="58" font-size="27">Cross-Loop Latent KV Sealing &amp; Affine-Sink Absorbed Decode</text>
+  <line class="rule" x1="36" y1="68" x2="964" y2="68"/>
+
+  <!-- Zones (drawn before arrows and nodes) -->
+  <rect class="zone" x="36" y="84" width="232" height="328" rx="8"/>
+  <rect class="paper-mask" x="52" y="78" width="176" height="14" rx="2"/>
+  <text class="mono eyebrow" x="140" y="88" text-anchor="middle">LOOPED CORE (BLK.11 &amp; 17)</text>
+
+  <rect class="zone" x="616" y="84" width="348" height="328" rx="8"/>
+  <rect class="paper-mask" x="632" y="78" width="228" height="14" rx="2"/>
+  <text class="mono eyebrow" x="746" y="88" text-anchor="middle">EXACT AFFINE-SINK DECODE</text>
+
+  <!-- Connectors (drawn before nodes; strictly orthogonal r=8 elbows) -->
+  <!-- Pass 1 (248, 148) -> Seal (344, 212) -->
+  <path class="arr" d="M 248,148 H 288 Q 296,148 296,156 V 204 Q 296,212 304,212 H 340" marker-end="url(#arr-muted)"/>
+  <!-- Pass 2 (248, 236) -> Seal (344, 236) -->
+  <line class="arr" x1="248" y1="236" x2="340" y2="236" marker-end="url(#arr-muted)"/>
+  <!-- Pass 3 (248, 324) -> Seal (344, 260) [headline focal input] -->
+  <path class="arr-focal" d="M 248,324 H 288 Q 296,324 296,316 V 268 Q 296,260 304,260 H 340" marker-end="url(#arr-accent)"/>
+  <path class="flow-overlay" aria-hidden="true" d="M 248,324 H 288 Q 296,324 296,316 V 268 Q 296,260 304,260 H 336"/>
+
+  <!-- Seal (448, 288) -> Latent Store (448, 336) -->
+  <line class="arr-focal" x1="448" y1="288" x2="448" y2="332" marker-end="url(#arr-accent)"/>
+  <path class="flow-overlay" aria-hidden="true" d="M 448,288 V 328"/>
+  <rect class="paper-mask" x="458" y="303" width="84" height="14" rx="2"/>
+  <text class="mono arr-lbl-focal" x="462" y="313">EVICT 3× RAW</text>
+
+  <!-- Latent Store (552, 368) -> Partitioned Flash-Decode (640, 260) [headline focal path] -->
+  <path class="arr-focal" d="M 552,368 H 580 Q 588,368 588,360 V 268 Q 588,260 596,260 H 636" marker-end="url(#arr-accent)"/>
+  <path class="flow-overlay" aria-hidden="true" d="M 552,368 H 580 Q 588,368 588,360 V 268 Q 588,260 596,260 H 632"/>
+  <rect class="paper-mask" x="542" y="294" width="92" height="16" rx="2"/>
+  <text class="mono arr-lbl-focal" x="588" y="305" text-anchor="middle">READ z_K, z_V</text>
+
+  <!-- Absorb D_K (790, 180) -> Partitioned Flash-Decode (790, 212) -->
+  <line class="arr" x1="790" y1="180" x2="790" y2="212" marker-end="url(#arr-muted)"/>
+  <rect class="paper-mask" x="800" y="189" width="110" height="14" rx="2"/>
+  <text class="mono arr-lbl" x="804" y="199">q_lat + μ_K OFF</text>
+
+  <!-- Partitioned Flash-Decode (790, 300) -> Exact Output (790, 336) -->
+  <line class="arr" x1="790" y1="300" x2="790" y2="332" marker-end="url(#arr-muted)"/>
+  <rect class="paper-mask" x="800" y="310" width="98" height="14" rx="2"/>
+  <text class="mono arr-lbl" x="804" y="320">a_j, Σ_C a_j</text>
+
+  <!-- Nodes: Zone 1 (3 Passes) -->
+  <!-- Pass 1 -->
+  <rect class="paper-mask" x="56" y="116" width="192" height="64" rx="6"/>
+  <rect class="node-bg" x="56" y="116" width="192" height="64" rx="6"/>
+  <rect class="tag-box" x="68" y="124" width="104" height="14" rx="2"/>
+  <text class="mono tag-txt" x="74" y="134">PASS 1 · S11/17</text>
+  <text class="sans" x="68" y="154" font-size="12.5">Visit 1 Keys &amp; Values</text>
+  <text class="mono sub" x="68" y="170">K₁, V₁ ∈ R¹²⁸ · unrotated</text>
+
+  <!-- Pass 2 -->
+  <rect class="paper-mask" x="56" y="204" width="192" height="64" rx="6"/>
+  <rect class="node-bg" x="56" y="204" width="192" height="64" rx="6"/>
+  <rect class="tag-box" x="68" y="212" width="104" height="14" rx="2"/>
+  <text class="mono tag-txt" x="74" y="222">PASS 2 · S29/35</text>
+  <text class="sans" x="68" y="242" font-size="12.5">Visit 2 Keys &amp; Values</text>
+  <text class="mono sub" x="68" y="258">cos(K₁, K₂) = 0.76–0.86</text>
+
+  <!-- Pass 3 -->
+  <rect class="paper-mask" x="56" y="292" width="192" height="64" rx="6"/>
+  <rect class="node-bg" x="56" y="292" width="192" height="64" rx="6"/>
+  <rect class="tag-box" x="68" y="300" width="104" height="14" rx="2"/>
+  <text class="mono tag-txt" x="74" y="310">PASS 3 · S41/47</text>
+  <text class="sans" x="68" y="330" font-size="12.5">Visit 3 · Seal Trigger</text>
+  <text class="mono sub" x="68" y="346">cos(K₂, K₃) = 0.87–0.89</text>
+
+  <!-- Center Focal Node 1: Cross-Loop KQ-SVD Seal -->
+  <rect class="pulse-ring" aria-hidden="true" x="340" y="180" width="216" height="112" rx="9"/>
+  <rect class="paper-mask" x="344" y="184" width="208" height="104" rx="6"/>
+  <rect class="node-focal" x="344" y="184" width="208" height="104" rx="6"/>
+  <rect class="tag-focal" x="356" y="194" width="124" height="14" rx="2"/>
+  <text class="mono tag-txt-focal" x="362" y="204">FOCAL · ZERO-TRAIN</text>
+  <text class="sans" x="356" y="226" font-size="13.5">Cross-Loop KQ-SVD</text>
+  <text class="mono sub" x="356" y="244">[K₁,K₂,K₃] → z_K ∈ R¹²⁸</text>
+  <text class="mono sub-focal" x="356" y="260">+ FP8 (12.06) / UINT4 (10.09)</text>
+  <text class="mono sub" x="356" y="276">KiB/tok FULL KV · 0 weights tuned</text>
+
+  <!-- Center Store Node: Sealed Latent Store -->
+  <rect class="paper-mask" x="344" y="336" width="208" height="64" rx="6"/>
+  <rect class="node-store" x="344" y="336" width="208" height="64" rx="6"/>
+  <rect class="tag-box" x="356" y="344" width="96" height="14" rx="2"/>
+  <text class="mono tag-txt" x="362" y="354">PHYSICAL VRAM</text>
+  <text class="sans" x="356" y="374" font-size="12.5">Shared Latent Store</text>
+  <text class="mono sub" x="356" y="390">3.00× batch @ 128K (13 → 39)</text>
+
+  <!-- Zone 2 Nodes -->
+  <!-- Absorb D_K into Query -->
+  <rect class="paper-mask" x="640" y="116" width="300" height="64" rx="6"/>
+  <rect class="node-bg" x="640" y="116" width="300" height="64" rx="6"/>
+  <rect class="tag-box" x="652" y="124" width="124" height="14" rx="2"/>
+  <text class="mono tag-txt" x="658" y="134">NO-ROPE ABSORPTION</text>
+  <text class="sans" x="652" y="154" font-size="12.5">Absorb D_K Directly Into Query</text>
+  <text class="mono sub" x="652" y="170">q_lat = D_K q · affine qᵀμ_K / √128</text>
+
+  <!-- Focal Node 2: Partitioned Flash-Decode Triton -->
+  <rect class="pulse-ring" aria-hidden="true" x="636" y="212" width="308" height="92" rx="9"/>
+  <rect class="paper-mask" x="640" y="216" width="300" height="84" rx="6"/>
+  <rect class="node-focal" x="640" y="216" width="300" height="84" rx="6"/>
+  <rect class="tag-focal" x="652" y="224" width="144" height="14" rx="2"/>
+  <text class="mono tag-txt-focal" x="658" y="234">FOCAL · TRITON KERNEL</text>
+  <text class="sans" x="652" y="254" font-size="13.5">Partitioned Absorbed Decode</text>
+  <text class="mono sub" x="652" y="272">C_far (bias=0) + C_near + Raw + Sink</text>
+  <text class="mono sub-focal" x="652" y="288">1.505× faster (r=64, 32K) · ≤4e-7 FP32</text>
+
+  <!-- Exact Output Node -->
+  <rect class="paper-mask" x="640" y="336" width="300" height="64" rx="6"/>
+  <rect class="node-bg" x="640" y="336" width="300" height="64" rx="6"/>
+  <rect class="tag-box" x="652" y="344" width="112" height="14" rx="2"/>
+  <text class="mono tag-txt" x="658" y="354">SINK-SAFE OUTPUT</text>
+  <text class="sans" x="652" y="374" font-size="12.5">Latent Value Projection + μ_V</text>
+  <text class="mono sub" x="652" y="390">o = (Σ_C a_j z_V) D_V + (Σ_C a_j) μ_V</text>
+
+  <!-- Bottom Legend Strip -->
+  <line class="rule" x1="36" y1="436" x2="964" y2="436"/>
+  <text class="mono eyebrow" x="36" y="456">LEGEND</text>
+  <rect class="node-focal" x="108" y="446" width="14" height="14" rx="3"/>
+  <text class="mono sub" x="128" y="456">Focal stage (KQ-SVD seal / Triton kernel)</text>
+  <rect class="node-bg" x="404" y="446" width="14" height="14" rx="3"/>
+  <text class="mono sub" x="424" y="456">Standard stage</text>
+  <rect class="node-store" x="544" y="446" width="14" height="14" rx="3"/>
+  <text class="mono sub" x="564" y="456">Physical latent store</text>
+
+  <text class="serif" font-style="italic" x="36" y="482" font-size="13.5" fill="#6B6156">Zero RoPE: keys compress unrotated — no decoupled-RoPE overhead.</text>
+  <text class="mono sub" x="964" y="482" text-anchor="end">Inkling-2-Mini · A100-SXM4-80GB · Triton 3.8</text>
+</svg>

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-labelledby="inkling-speed-title inkling-speed-desc">
+  <title id="inkling-speed-title">Triton Absorbed Decode Speedup and 128K Batch Capacity</title>
+  <desc id="inkling-speed-desc">Dual panel chart showing L2-rotated Triton decode speedup of absorbed LLA r=64 over stock BF16 GQA-3 up to 1.505x at 32K batch 16, alongside 128K concurrent batch capacity rising from 13 to 39 sequences on an 80 GB NVFP4 server.</desc>
+  <defs>
+    <style>
+      .bg { fill: #F6F1E7; }
+      .rule { stroke: rgba(42,37,32,0.14); stroke-width: 1; }
+      .grid { stroke: rgba(42,37,32,0.10); stroke-width: 1; stroke-dasharray: 3,3; }
+      .axis { stroke: #6B6156; stroke-width: 1.2; }
+      .ref-line { stroke: #2A2520; stroke-width: 1.1; stroke-dasharray: 5,3; opacity: 0.55; }
+      .serif { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; fill: #2A2520; }
+      .sans { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #2A2520; font-weight: 600; }
+      .mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .eyebrow { font-size: 8.5px; letter-spacing: 0.16em; fill: #6B6156; font-weight: 500; }
+      .tick { font-size: 9.5px; fill: #6B6156; }
+      .val { font-size: 10px; fill: #2A2520; font-weight: 600; }
+      .val-focal { font-size: 10.5px; fill: #B84423; font-weight: 700; }
+      .bar-muted { fill: rgba(107,97,86,0.28); stroke: #6B6156; stroke-width: 1; }
+      .bar-mid { fill: rgba(42,37,32,0.12); stroke: #8F8478; stroke-width: 1; }
+      .bar-focal {
+        fill: rgba(212,91,56,0.24);
+        stroke: #D45B38;
+        stroke-width: 1.6;
+        animation: barBreathe 4s ease-in-out infinite;
+      }
+      @keyframes barBreathe {
+        0%, 100% { fill: rgba(212,91,56,0.20); }
+        50% { fill: rgba(212,91,56,0.34); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar-focal { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="440" rx="8"/>
+
+  <!-- Header -->
+  <text class="mono eyebrow" x="40" y="28">MILESTONE 2 · A100-SXM4-80GB (TRITON 3.8.0) · 7/7 EXACT PARITY ≤ 4e-7 FP32</text>
+  <text class="serif" x="40" y="56" font-size="26">Real Decode Speedup (1.505×) &amp; 128K Capacity (3.00× Batch)</text>
+  <line class="rule" x1="40" y1="68" x2="960" y2="68"/>
+
+  <!-- LEFT PANEL: Triton Speedup (x=40..560) -->
+  <text class="sans" x="40" y="96" font-size="13">A. Triton Absorbed Speedup vs. Stock BF16 GQA-3</text>
+  <text class="mono tick" x="40" y="112">L2-rotated 3-pass decode (r=64 BF16 vs. r=96 vs. r=128)</text>
+
+  <!-- Plot y: 0.0 -> 340, 1.6 -> 140 (125 px per 1.0x) -->
+  <line class="grid" x1="88" y1="278" x2="548" y2="278"/>
+  <text class="mono tick" x="80" y="281" text-anchor="end">0.50×</text>
+  <line class="ref-line" x1="88" y1="215" x2="548" y2="215"/>
+  <text class="mono val" x="80" y="218" text-anchor="end">1.00×</text>
+  <line class="grid" x1="88" y1="152" x2="548" y2="152"/>
+  <text class="mono tick" x="80" y="155" text-anchor="end">1.50×</text>
+  <line class="axis" x1="88" y1="340" x2="548" y2="340"/>
+
+  <!-- Groups: B=1 32K, B=1 64K, B=16 16K, B=16 32K -->
+  <!-- 1: B=1 32K (r64=1.269 -> y=181 h=159; r96=1.051 -> y=209 h=131; r128=0.982 -> y=217 h=123) -->
+  <rect class="bar-focal" x="108" y="181" width="26" height="159" rx="3"/>
+  <text class="mono val-focal" x="121" y="175" text-anchor="middle">1.27×</text>
+  <rect class="bar-muted" x="138" y="209" width="24" height="131" rx="3"/>
+  <rect class="bar-mid" x="166" y="217" width="24" height="123" rx="3"/>
+  <text class="mono tick" x="149" y="358" text-anchor="middle">B=1, 32K</text>
+
+  <!-- 2: B=1 64K (r64=1.311 -> y=176 h=164; r96=1.086 -> y=204 h=136; r128=1.015 -> y=213 h=127) -->
+  <rect class="bar-focal" x="220" y="176" width="26" height="164" rx="3"/>
+  <text class="mono val-focal" x="233" y="170" text-anchor="middle">1.31×</text>
+  <rect class="bar-muted" x="250" y="204" width="24" height="136" rx="3"/>
+  <rect class="bar-mid" x="278" y="213" width="24" height="127" rx="3"/>
+  <text class="mono tick" x="261" y="358" text-anchor="middle">B=1, 64K</text>
+
+  <!-- 3: B=16 16K (r64=1.200 -> y=190 h=150; r96=0.938 -> y=223 h=117; r128=0.895 -> y=228 h=112) -->
+  <rect class="bar-focal" x="332" y="190" width="26" height="150" rx="3"/>
+  <text class="mono val-focal" x="345" y="184" text-anchor="middle">1.20×</text>
+  <rect class="bar-muted" x="362" y="223" width="24" height="117" rx="3"/>
+  <rect class="bar-mid" x="390" y="228" width="24" height="112" rx="3"/>
+  <text class="mono tick" x="373" y="358" text-anchor="middle">B=16, 16K</text>
+
+  <!-- 4: B=16 32K (r64=1.505 -> y=152 h=188; r96=0.995 -> y=216 h=124; r128=0.942 -> y=222 h=118) -->
+  <rect class="bar-focal" x="444" y="152" width="26" height="188" rx="3"/>
+  <text class="mono val-focal" x="457" y="145" text-anchor="middle">1.51×</text>
+  <rect class="bar-muted" x="474" y="216" width="24" height="124" rx="3"/>
+  <rect class="bar-mid" x="502" y="222" width="24" height="118" rx="3"/>
+  <text class="mono tick" x="485" y="358" text-anchor="middle">B=16, 32K</text>
+
+  <!-- Divider -->
+  <line class="rule" x1="584" y1="88" x2="584" y2="368"/>
+
+  <!-- RIGHT PANEL: 128K Concurrent Batch Capacity (x=612..960) -->
+  <text class="sans" x="612" y="96" font-size="13">B. 128K Max Batch on 80 GB NVFP4 Server</text>
+  <text class="mono tick" x="612" y="112">57.7 GiB available KV VRAM (incl. 160 MiB SWA)</text>
+
+  <!-- Horizontal bars: max 39 seqs -> 176px width (4.513 px/seq), start x=704 -->
+  <!-- Stock BF16: 13 seqs -> w=59 -->
+  <text class="mono tick" x="696" y="160" text-anchor="end">Stock BF16</text>
+  <rect class="bar-mid" x="704" y="144" width="59" height="24" rx="3"/>
+  <text class="mono val" x="771" y="160">13 (1.00×)</text>
+
+  <!-- All-8 FP8: 25 seqs -> w=113 -->
+  <text class="mono tick" x="696" y="204" text-anchor="end">All-8 FP8</text>
+  <rect class="bar-muted" x="704" y="188" width="113" height="24" rx="3"/>
+  <text class="mono val" x="825" y="204">25 (1.92×)</text>
+
+  <!-- LLA r=128 BF16: 26 seqs -> w=117 -->
+  <text class="mono tick" x="696" y="248" text-anchor="end">LLA r=128</text>
+  <rect class="bar-muted" x="704" y="232" width="117" height="24" rx="3"/>
+  <text class="mono val" x="829" y="248">26 (2.00×)</text>
+
+  <!-- LLA r=128 FP8: 33 seqs -> w=149 -->
+  <text class="mono tick" x="696" y="292" text-anchor="end">LLA + FP8</text>
+  <rect class="bar-focal" x="704" y="276" width="149" height="24" rx="3"/>
+  <text class="mono val-focal" x="861" y="292">33 (2.54×)</text>
+
+  <!-- LLA r=128 UINT4: 39 seqs -> w=176 -->
+  <text class="mono tick" x="696" y="336" text-anchor="end">LLA + UINT4</text>
+  <rect class="bar-focal" x="704" y="320" width="176" height="24" rx="3"/>
+  <text class="mono val-focal" x="888" y="336">39 (3.00×)</text>
+
+  <!-- Bottom Legend Strip -->
+  <line class="rule" x1="40" y1="388" x2="960" y2="388"/>
+  <text class="mono eyebrow" x="40" y="414">LEGEND</text>
+  <rect class="bar-focal" x="108" y="404" width="14" height="12" rx="2"/>
+  <text class="mono tick" x="128" y="414">Focal: r=64 BF16 speedup / Stacked LLA capacity</text>
+  <rect class="bar-muted" x="458" y="404" width="14" height="12" rx="2"/>
+  <text class="mono tick" x="478" y="414">r=96 / FP8 baseline</text>
+  <rect class="bar-mid" x="626" y="404" width="14" height="12" rx="2"/>
+  <text class="mono tick" x="646" y="414">r=128 / Stock BF16</text>
+</svg>

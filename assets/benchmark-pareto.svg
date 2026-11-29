@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="inkling-pareto-title inkling-pareto-desc">
+  <title id="inkling-pareto-title">KV Compression Pareto Frontier: Online KL vs FULL KV Bytes</title>
+  <desc id="inkling-pareto-desc">Scatter plot comparing 64-step online teacher-forced KL divergence against total full-context KV cache KiB per token across quantization baselines, cross-loop LLA, stacked LLA plus FP8 and UINT4, and equal-byte independent-pass PCA controls.</desc>
+  <defs>
+    <style>
+      .bg { fill: #F6F1E7; }
+      .frontier-zone { fill: rgba(212,91,56,0.065); stroke: rgba(212,91,56,0.28); stroke-width: 1; stroke-dasharray: 4,3; }
+      .grid-line { stroke: rgba(42,37,32,0.10); stroke-width: 1; stroke-dasharray: 3,3; }
+      .axis { stroke: #6B6156; stroke-width: 1.2; }
+      .rule { stroke: rgba(42,37,32,0.14); stroke-width: 1; }
+      .paper-mask { fill: #F6F1E7; }
+      .serif { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; fill: #2A2520; }
+      .mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .eyebrow { font-size: 8.5px; letter-spacing: 0.16em; fill: #6B6156; font-weight: 500; }
+      .tick { font-size: 9.5px; fill: #6B6156; }
+      .lbl { font-size: 9px; fill: #4E463E; letter-spacing: 0.03em; }
+      .lbl-focal { font-size: 9.5px; fill: #2A2520; font-weight: 600; letter-spacing: 0.03em; }
+      .lbl-muted { font-size: 8.5px; fill: #7D7368; }
+      .pt-std { fill: rgba(107,97,86,0.22); stroke: #6B6156; stroke-width: 1.2; }
+      .pt-ctrl { fill: rgba(42,37,32,0.10); stroke: #8F8478; stroke-width: 1.1; stroke-dasharray: 2,1.5; }
+      .pt-focal { fill: rgba(212,91,56,0.22); stroke: #D45B38; stroke-width: 1.8; }
+      .pareto-base {
+        fill: none;
+        stroke: rgba(212,91,56,0.42);
+        stroke-width: 1.4;
+      }
+      .pareto-curve {
+        fill: none;
+        stroke: #D45B38;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-dasharray: 18 46;
+        animation: flowEnv 4.2s linear infinite;
+      }
+      .focal-halo {
+        fill: none;
+        stroke: #D45B38;
+        stroke-width: 1.2;
+        animation: haloPulse 3.2s ease-out infinite;
+      }
+      @keyframes flowEnv {
+        from { stroke-dashoffset: 64; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes haloPulse {
+        0%, 100% { opacity: 0.15; }
+        50% { opacity: 0.65; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pareto-curve { animation: none; opacity: 0; }
+        .focal-halo { animation: none; opacity: 0.4; }
+      }
+    </style>
+    <marker id="m3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6B6156"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" x="0" y="0" width="1000" height="500" rx="8"/>
+
+  <!-- Header -->
+  <text class="mono eyebrow" x="40" y="28">MILESTONE 1 + 3 · 64-STEP ONLINE DECODE · INKLING-2-MINI (A100-80GB)</text>
+  <text class="serif" x="40" y="56" font-size="26">Cross-Loop LLA + Quantization Extends the Sub-FP8 Frontier</text>
+  <line class="rule" x1="40" y1="68" x2="960" y2="68"/>
+
+  <!-- Plot Area: x in [9.0, 17.0] -> [100, 920] (102.5 px/KiB); y log10 in [0.0005, 0.07] -> [400, 96] -->
+  <!-- Sub-FP8 Frontier Zone (9.2 to 13.0 KiB) -->
+  <rect class="frontier-zone" x="120" y="96" width="390" height="304" rx="6"/>
+  <rect class="paper-mask" x="136" y="104" width="236" height="16" rx="2"/>
+  <text class="mono" x="142" y="115" font-size="8.5" fill="#B84423" font-weight="600" letter-spacing="0.12em">SUB-FP8 REGIME · RAW FP8 CANNOT REACH</text>
+
+  <!-- Horizontal Gridlines (Log Y) -->
+  <!-- y=0.03: log10=-1.5229 -> frac=0.8286 -> Y=148 -->
+  <!-- y=0.01: log10=-2.0000 -> frac=0.6061 -> Y=216 -->
+  <!-- y=0.003: log10=-2.5229 -> frac=0.3627 -> Y=290 -->
+  <!-- y=0.001: log10=-3.0000 -> frac=0.1403 -> Y=357 -->
+  <line class="grid-line" x1="100" y1="148" x2="920" y2="148"/>
+  <text class="mono tick" x="90" y="151" text-anchor="end">0.030</text>
+  <line class="grid-line" x1="100" y1="216" x2="920" y2="216"/>
+  <text class="mono tick" x="90" y="219" text-anchor="end">0.010</text>
+  <line class="grid-line" x1="100" y1="290" x2="920" y2="290"/>
+  <text class="mono tick" x="90" y="293" text-anchor="end">0.003</text>
+  <line class="grid-line" x1="100" y1="357" x2="920" y2="357"/>
+  <text class="mono tick" x="90" y="360" text-anchor="end">0.001</text>
+
+  <!-- Vertical Gridlines (10, 12, 14, 16 KiB) -->
+  <!-- x=10 -> 202.5, x=12 -> 407.5, x=14 -> 612.5, x=16 -> 817.5 -->
+  <line class="grid-line" x1="202" y1="96" x2="202" y2="400"/>
+  <text class="mono tick" x="202" y="418" text-anchor="middle">10 KiB</text>
+  <line class="grid-line" x1="408" y1="96" x2="408" y2="400"/>
+  <text class="mono tick" x="408" y="418" text-anchor="middle">12 KiB</text>
+  <line class="grid-line" x1="612" y1="96" x2="612" y2="400"/>
+  <text class="mono tick" x="612" y="418" text-anchor="middle">14 KiB</text>
+  <line class="grid-line" x1="818" y1="96" x2="818" y2="400"/>
+  <text class="mono tick" x="818" y="418" text-anchor="middle">16 KiB</text>
+
+  <!-- Axes -->
+  <line class="axis" x1="100" y1="400" x2="920" y2="400"/>
+  <line class="axis" x1="100" y1="96" x2="100" y2="400"/>
+  <text class="mono eyebrow" x="510" y="436" text-anchor="middle">TOTAL FULL-KV BYTES / TOKEN (STOCK BF16 = 32.00 KiB/TOK)</text>
+  <text class="mono eyebrow" x="32" y="248" text-anchor="middle" transform="rotate(-90 32 248)">64-STEP ONLINE TF KL (LOG · LOWER IS BETTER)</text>
+
+  <!-- Pareto Frontier Envelope connecting (10.09,0.00846) -> (12.06,0.00722) -> (14.28,0.00098) -> (16.25,0.00073) -->
+  <path class="pareto-base" d="M 212,226 L 414,236 L 641,359 L 843,377"/>
+  <path class="pareto-curve" aria-hidden="true" d="M 212,226 L 414,236 L 641,359 L 843,377"/>
+
+  <!-- M3 Distillation vertical arrow: (12.00, 0.03259) Y=143 -> (12.00, 0.02724) Y=154 -->
+  <line x1="408" y1="149" x2="408" y2="167" stroke="#6B6156" stroke-width="1.4" marker-end="url(#m3-arr)"/>
+
+  <!-- Non-focal points (paper underlay + muted circle) -->
+  <!-- indep_pass_pca_3x: (16.00, 0.04930) -> (818, 118) -->
+  <circle cx="818" cy="118" r="5.5" class="paper-mask"/>
+  <circle cx="818" cy="118" r="5.5" class="pt-ctrl"/>
+  <rect class="paper-mask" x="632" y="110" width="176" height="15" rx="2"/>
+  <text class="mono lbl-muted" x="804" y="121" text-anchor="end">indep_pass_pca_3x (0.0493)</text>
+
+  <!-- final_pass_reuse: (16.00, 0.01657) -> (818, 185) -->
+  <circle cx="818" cy="185" r="5.5" class="paper-mask"/>
+  <circle cx="818" cy="185" r="5.5" class="pt-ctrl"/>
+  <rect class="paper-mask" x="652" y="177" width="156" height="15" rx="2"/>
+  <text class="mono lbl-muted" x="804" y="188" text-anchor="end">final_pass_reuse (0.0166)</text>
+
+  <!-- lla_1d_kq_6x pre-M3: (12.00, 0.03259) -> (408, 143) -->
+  <circle cx="408" cy="143" r="5" class="paper-mask"/>
+  <circle cx="408" cy="143" r="5" class="pt-std"/>
+  <rect class="paper-mask" x="260" y="135" width="138" height="14" rx="2"/>
+  <text class="mono lbl-muted" x="394" y="146" text-anchor="end">1d_6x pre-M3 (0.0326)</text>
+
+  <!-- lla_1d_kq_6x M3 distilled: (12.00, 0.02724) -> (408, 174) [slightly separated visually? Keep exact data! Y(0.02724)=154!] -->
+  <!-- Wait: let's place EXACT Y(0.02724)=154 and clean right label! -->
+  <circle cx="408" cy="154" r="5" class="paper-mask"/>
+  <circle cx="408" cy="154" r="5" class="pt-std"/>
+  <rect class="paper-mask" x="420" y="147" width="174" height="14" rx="2"/>
+  <text class="mono lbl" x="424" y="157">M3 distill 12.2s (-16.4% KL)</text>
+
+  <!-- lla_1d_kq_4x: (14.00, 0.01394) -> (612, 196) -->
+  <circle cx="612" cy="196" r="5" class="paper-mask"/>
+  <circle cx="612" cy="196" r="5" class="pt-std"/>
+  <rect class="paper-mask" x="622" y="196" width="114" height="14" rx="2"/>
+  <text class="mono lbl-muted" x="626" y="206">lla_1d_4x (0.0139)</text>
+
+  <!-- lla_2d_kq_6x_512: (12.00, 0.00967) -> (408, 218) -->
+  <circle cx="408" cy="218" r="5.5" class="paper-mask"/>
+  <circle cx="408" cy="218" r="5.5" class="pt-std"/>
+  <rect class="paper-mask" x="422" y="206" width="136" height="14" rx="2"/>
+  <text class="mono lbl" x="426" y="216">lla_2d_6x (0.0097)</text>
+
+  <!-- lla_1d_kq_3x_bf16: (16.00, 0.00688) -> (818, 239) -->
+  <circle cx="818" cy="239" r="5.5" class="paper-mask"/>
+  <circle cx="818" cy="239" r="5.5" class="pt-std"/>
+  <rect class="paper-mask" x="668" y="232" width="140" height="14" rx="2"/>
+  <text class="mono lbl" x="804" y="242" text-anchor="end">lla_1d_3x BF16 (0.0069)</text>
+
+  <!-- lla_2d_kq_3x_bf16: (16.00, 0.00415) -> (818, 270) -->
+  <circle cx="818" cy="270" r="5.5" class="paper-mask"/>
+  <circle cx="818" cy="270" r="5.5" class="pt-std"/>
+  <rect class="paper-mask" x="668" y="263" width="140" height="14" rx="2"/>
+  <text class="mono lbl" x="804" y="273" text-anchor="end">lla_2d_3x BF16 (0.0042)</text>
+
+  <!-- 6slot_uint4_g128: (14.28, 0.00098) -> (641, 359) -->
+  <circle cx="641" cy="359" r="5.5" class="paper-mask"/>
+  <circle cx="641" cy="359" r="5.5" class="pt-std"/>
+  <rect class="paper-mask" x="556" y="336" width="170" height="14" rx="2"/>
+  <text class="mono lbl" x="641" y="346" text-anchor="middle">6slot_uint4 (14.28 · 0.0010)</text>
+
+  <!-- all8_fp8: (16.25, 0.00073) -> (843, 377) -->
+  <circle cx="843" cy="377" r="5.5" class="paper-mask"/>
+  <circle cx="843" cy="377" r="5.5" class="pt-std"/>
+  <rect class="paper-mask" x="674" y="370" width="158" height="14" rx="2"/>
+  <text class="mono lbl" x="828" y="380" text-anchor="end">all8_fp8 (16.25 · 0.0007)</text>
+
+  <!-- 2 FOCAL POINTS ONLY (Terracotta Accent): stacked LLA + FP8 & LLA + UINT4 -->
+  <!-- lla_1d_kq_3x_fp8: (12.06, 0.00722) -> (414, 236) -->
+  <circle cx="414" cy="236" r="11" class="focal-halo" aria-hidden="true"/>
+  <circle cx="414" cy="236" r="6.5" class="paper-mask"/>
+  <circle cx="414" cy="236" r="6.5" class="pt-focal"/>
+  <rect class="paper-mask" x="428" y="233" width="194" height="15" rx="2"/>
+  <text class="mono lbl-focal" x="432" y="244">LLA r=128 + FP8 (12.06 · 0.0072)</text>
+
+  <!-- lla_1d_kq_3x_uint4: (10.09, 0.00846) -> (212, 226) -->
+  <circle cx="212" cy="226" r="11" class="focal-halo" aria-hidden="true"/>
+  <circle cx="212" cy="226" r="6.5" class="paper-mask"/>
+  <circle cx="212" cy="226" r="6.5" class="pt-focal"/>
+  <rect class="paper-mask" x="128" y="198" width="212" height="15" rx="2"/>
+  <text class="mono lbl-focal" x="132" y="209">LLA r=128 + UINT4 (10.09 · 0.0085)</text>
+
+  <!-- Editorial Callout -->
+  <text class="serif" font-style="italic" x="132" y="378" font-size="14.5" fill="#6B6156">3.00× batch @ 128K (13 → 39 seqs) with zero weight training.</text>
+
+  <!-- Bottom Legend Strip -->
+  <line class="rule" x1="40" y1="452" x2="960" y2="452"/>
+  <text class="mono eyebrow" x="40" y="476">LEGEND</text>
+  <circle cx="110" cy="472" r="5.5" class="pt-focal"/>
+  <text class="mono tick" x="122" y="476">Focal: LLA + Quant</text>
+  <circle cx="282" cy="472" r="5" class="pt-std"/>
+  <text class="mono tick" x="294" y="476">Baselines &amp; BF16 LLA</text>
+  <circle cx="468" cy="472" r="5" class="pt-ctrl"/>
+  <text class="mono tick" x="480" y="476">Non-cross-loop controls</text>
+  <text class="mono tick" x="960" y="476" text-anchor="end">M1 + M3 · 128 online steps (eval_code, eval_math)</text>
+</svg>

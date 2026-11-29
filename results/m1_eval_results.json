@@ -1,0 +1,4234 @@
+{
+  "meta": {
+    "repo": "thinkingmachines/Inkling-2-Mini",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "vram_gb": 85.09,
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "load_sec": 90.7,
+    "peak_alloc_gb": 58.03,
+    "elapsed_sec": 4468.8
+  },
+  "cond_diag": {
+    "11": {
+      "kq_2d_max_block_cond": 1110.52
+    },
+    "17": {
+      "kq_2d_max_block_cond": 2816.86
+    }
+  },
+  "best_6x_splits": {
+    "1d": "lla_1d_kq_6x_80_48",
+    "2d": "lla_2d_kq_6x_512_512"
+  },
+  "online_table": {
+    "identity": {
+      "kib_full": 32.0,
+      "tf_kl_mean": 0.0,
+      "tf_kl_p95": 0.0,
+      "tf_top1": 1.0,
+      "free_first_diff_min": 64,
+      "free_first_diff_mean": 64.0
+    },
+    "all8_fp8": {
+      "kib_full": 16.25,
+      "tf_kl_mean": 0.00073,
+      "tf_kl_p95": 0.00315,
+      "tf_top1": 0.9844,
+      "free_first_diff_min": 0,
+      "free_first_diff_mean": 12.0
+    },
+    "6slot_uint4_g128": {
+      "kib_full": 14.2813,
+      "tf_kl_mean": 0.00098,
+      "tf_kl_p95": 0.00521,
+      "tf_top1": 0.9844,
+      "free_first_diff_min": 16,
+      "free_first_diff_mean": 40.0
+    },
+    "indep_pass_pca_3x": {
+      "kib_full": 16.0,
+      "tf_kl_mean": 0.0493,
+      "tf_kl_p95": 0.31806,
+      "tf_top1": 0.9141,
+      "free_first_diff_min": 0,
+      "free_first_diff_mean": 0.0
+    },
+    "final_pass_reuse": {
+      "kib_full": 16.0,
+      "tf_kl_mean": 0.01657,
+      "tf_kl_p95": 0.09992,
+      "tf_top1": 0.9531,
+      "free_first_diff_min": 6,
+      "free_first_diff_mean": 16.5
+    },
+    "lla_1d_kq_3x_bf16": {
+      "kib_full": 16.0,
+      "tf_kl_mean": 0.00688,
+      "tf_kl_p95": 0.02878,
+      "tf_top1": 0.9688,
+      "free_first_diff_min": 0,
+      "free_first_diff_mean": 4.5
+    },
+    "lla_1d_kq_4x_bf16": {
+      "kib_full": 14.0,
+      "tf_kl_mean": 0.01394,
+      "tf_kl_p95": 0.05403,
+      "tf_top1": 0.9531,
+      "free_first_diff_min": 3,
+      "free_first_diff_mean": 6.0
+    },
+    "lla_1d_kq_3x_fp8": {
+      "kib_full": 12.0625,
+      "tf_kl_mean": 0.00722,
+      "tf_kl_p95": 0.02972,
+      "tf_top1": 0.9766,
+      "free_first_diff_min": 3,
+      "free_first_diff_mean": 6.0
+    },
+    "lla_1d_kq_3x_uint4": {
+      "kib_full": 10.0938,
+      "tf_kl_mean": 0.00846,
+      "tf_kl_p95": 0.03831,
+      "tf_top1": 0.9844,
+      "free_first_diff_min": 3,
+      "free_first_diff_mean": 6.0
+    },
+    "lla_1d_kq_6x_64_64": {
+      "kib_full": 12.0,
+      "tf_kl_mean": 0.03279,
+      "tf_kl_p95": 0.15967,
+      "tf_top1": 0.9375,
+      "free_first_diff_min": 0,
+      "free_first_diff_mean": 2.5
+    },
+    "lla_1d_kq_6x_48_80": {
+      "kib_full": 12.0,
+      "tf_kl_mean": 0.04429,
+      "tf_kl_p95": 0.26765,
+      "tf_top1": 0.9375,
+      "free_first_diff_min": 0,
+      "free_first_diff_mean": 3.0
+    },
+    "lla_1d_kq_6x_80_48": {
+      "kib_full": 12.0,
+      "tf_kl_mean": 0.03259,
+      "tf_kl_p95": 0.14435,
+      "tf_top1": 0.9219,
+      "free_first_diff_min": 0,
+      "free_first_diff_mean": 0.0
+    },
+    "lla_2d_kq_3x_bf16": {
+      "kib_full": 16.0,
+      "tf_kl_mean": 0.00415,
+      "tf_kl_p95": 0.02266,
+      "tf_top1": 0.9844,
+      "free_first_diff_min": 9,
+      "free_first_diff_mean": 36.5
+    },
+    "lla_2d_kq_6x_512_512": {
+      "kib_full": 12.0,
+      "tf_kl_mean": 0.00967,
+      "tf_kl_p95": 0.04822,
+      "tf_top1": 0.9531,
+      "free_first_diff_min": 0,
+      "free_first_diff_mean": 4.5
+    },
+    "lla_2d_kq_6x_384_640": {
+      "kib_full": 12.0,
+      "tf_kl_mean": 0.01164,
+      "tf_kl_p95": 0.05336,
+      "tf_top1": 0.9766,
+      "free_first_diff_min": 3,
+      "free_first_diff_mean": 6.0
+    },
+    "lla_2d_kq_6x_640_384": {
+      "kib_full": 12.0,
+      "tf_kl_mean": 0.01116,
+      "tf_kl_p95": 0.05797,
+      "tf_top1": 0.9375,
+      "free_first_diff_min": 0,
+      "free_first_diff_mean": 0.0
+    }
+  },
+  "retrieval_summary": {
+    "stock": {
+      "kib_full": 32.0,
+      "3072": "0/8",
+      "8192": "1/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "1/32",
+      "pct": 3.1
+    },
+    "mask_6slots_neg_inf": {
+      "kib_full": 8.0,
+      "3072": "0/8",
+      "8192": "0/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "0/32",
+      "pct": 0.0
+    },
+    "all8_fp8": {
+      "kib_full": 16.25,
+      "3072": "0/8",
+      "8192": "2/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "2/32",
+      "pct": 6.2
+    },
+    "6slot_uint4_g128": {
+      "kib_full": 14.2813,
+      "3072": "0/8",
+      "8192": "1/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "1/32",
+      "pct": 3.1
+    },
+    "indep_pass_pca_3x": {
+      "kib_full": 16.0,
+      "3072": "0/8",
+      "8192": "0/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "0/32",
+      "pct": 0.0
+    },
+    "final_pass_reuse": {
+      "kib_full": 16.0,
+      "3072": "0/8",
+      "8192": "1/8",
+      "12288": "1/8",
+      "24576": "0/8",
+      "total": "2/32",
+      "pct": 6.2
+    },
+    "lla_1d_kq_3x_bf16": {
+      "kib_full": 16.0,
+      "3072": "1/8",
+      "8192": "1/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "2/32",
+      "pct": 6.2
+    },
+    "lla_1d_kq_4x_bf16": {
+      "kib_full": 14.0,
+      "3072": "1/8",
+      "8192": "0/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "1/32",
+      "pct": 3.1
+    },
+    "lla_1d_kq_3x_fp8": {
+      "kib_full": 12.0625,
+      "3072": "1/8",
+      "8192": "1/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "2/32",
+      "pct": 6.2
+    },
+    "lla_1d_kq_3x_uint4": {
+      "kib_full": 10.0938,
+      "3072": "1/8",
+      "8192": "0/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "1/32",
+      "pct": 3.1
+    },
+    "lla_1d_kq_6x_80_48": {
+      "kib_full": 12.0,
+      "3072": "0/8",
+      "8192": "0/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "0/32",
+      "pct": 0.0
+    },
+    "lla_2d_kq_3x_bf16": {
+      "kib_full": 16.0,
+      "3072": "0/8",
+      "8192": "1/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "1/32",
+      "pct": 3.1
+    },
+    "lla_2d_kq_6x_512_512": {
+      "kib_full": 12.0,
+      "3072": "1/8",
+      "8192": "0/8",
+      "12288": "0/8",
+      "24576": "0/8",
+      "total": "1/32",
+      "pct": 3.1
+    }
+  },
+  "chunk_seal_check": {
+    "lla_1d_kq_3x_bf16": {
+      "hits": 2,
+      "total": 8,
+      "details": [
+        {
+          "name": "ret_3072_single_s1000",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "[LOG] ENTRY-8028 =>",
+          "expected": "ORCHID-71329"
+        },
+        {
+          "name": "ret_3072_multi_s1006",
+          "exact_id_match": true,
+          "exact_str_match": true,
+          "generated": "KESTREL-36891 / MARBLE-96422",
+          "expected": "KESTREL-36891 / MARBLE-96422"
+        },
+        {
+          "name": "ret_8192_single_s1008",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "def _write_ready(self)",
+          "expected": "QUARTZ-16596"
+        },
+        {
+          "name": "ret_8192_multi_s1014",
+          "exact_id_match": true,
+          "exact_str_match": true,
+          "generated": "COBALT-65343 / COPPER-98601",
+          "expected": "COBALT-65343 / COPPER-98601"
+        },
+        {
+          "name": "ret_12288_single_s1016",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "def getboolean(self, section",
+          "expected": "BASALT-94308"
+        },
+        {
+          "name": "ret_12288_multi_s1022",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+          "expected": "TITAN-81340 / ORCHID-56184"
+        },
+        {
+          "name": "ret_24576_single_s1024",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "```python",
+          "expected": "QUARTZ-68342"
+        },
+        {
+          "name": "ret_24576_multi_s1030",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "[LOG] ENTRY-1908 => SOLAR-96255",
+          "expected": "SOLAR-76949 / TITAN-19252"
+        }
+      ]
+    },
+    "lla_1d_kq_3x_fp8": {
+      "hits": 1,
+      "total": 8,
+      "details": [
+        {
+          "name": "ret_3072_single_s1000",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "[LOG] ENTRY-8028 =>",
+          "expected": "ORCHID-71329"
+        },
+        {
+          "name": "ret_3072_multi_s1006",
+          "exact_id_match": true,
+          "exact_str_match": true,
+          "generated": "KESTREL-36891 / MARBLE-96422",
+          "expected": "KESTREL-36891 / MARBLE-96422"
+        },
+        {
+          "name": "ret_8192_single_s1008",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "def _write_ready(self)",
+          "expected": "QUARTZ-16596"
+        },
+        {
+          "name": "ret_8192_multi_s1014",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "COBALT-65343 / BASALT-71180",
+          "expected": "COBALT-65343 / COPPER-98601"
+        },
+        {
+          "name": "ret_12288_single_s1016",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "def _get_conv(self",
+          "expected": "BASALT-94308"
+        },
+        {
+          "name": "ret_12288_multi_s1022",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+          "expected": "TITAN-81340 / ORCHID-56184"
+        },
+        {
+          "name": "ret_24576_single_s1024",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "0x009d: 0",
+          "expected": "QUARTZ-68342"
+        },
+        {
+          "name": "ret_24576_multi_s1030",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "[LOG] ENTRY-1908 => SOLAR-76949",
+          "expected": "SOLAR-76949 / TITAN-19252"
+        }
+      ]
+    },
+    "lla_2d_kq_6x_512_512": {
+      "hits": 1,
+      "total": 8,
+      "details": [
+        {
+          "name": "ret_3072_single_s1000",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "[LOG] ENTRY-8028 =>",
+          "expected": "ORCHID-71329"
+        },
+        {
+          "name": "ret_3072_multi_s1006",
+          "exact_id_match": true,
+          "exact_str_match": true,
+          "generated": "KESTREL-36891 / MARBLE-96422",
+          "expected": "KESTREL-36891 / MARBLE-96422"
+        },
+        {
+          "name": "ret_8192_single_s1008",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "super().set_event_",
+          "expected": "QUARTZ-16596"
+        },
+        {
+          "name": "ret_8192_multi_s1014",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "COBALT-65343 / BASALT-71180",
+          "expected": "COBALT-65343 / COPPER-98601"
+        },
+        {
+          "name": "ret_12288_single_s1016",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "```python",
+          "expected": "BASALT-94308"
+        },
+        {
+          "name": "ret_12288_multi_s1022",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+          "expected": "TITAN-81340 / ORCHID-56184"
+        },
+        {
+          "name": "ret_24576_single_s1024",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "0x009d: 0",
+          "expected": "QUARTZ-68342"
+        },
+        {
+          "name": "ret_24576_multi_s1030",
+          "exact_id_match": false,
+          "exact_str_match": false,
+          "generated": "[LOG] ENTRY-1908 => SOLAR-76949",
+          "expected": "SOLAR-76949 / TITAN-19252"
+        }
+      ]
+    }
+  },
+  "retrieval_detail": {
+    "stock": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1960",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x03a5: 0",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8915",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6679 => KESTREL-36891",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => PRISM-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "assert self._buffer, '",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": ")",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _do_waitpid_",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "self._unregister_",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "else:",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def connect_pipe(self,",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COBALT-65343 / BASALT-71180",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "TITAN-46618 / COPPER-87227",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7454",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __delitem__(self,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if self._empty_",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# Unlike isinstance and issubclass",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COPPER-50858 / ZENITH-58167",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-4438",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\x1f'     #",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1332 =>",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u2590'   #",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6053",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7975 => TITAN-19252",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1647 => COBALT-58894",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "mask_6slots_neg_inf": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x03a6",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x255e",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "'M'",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ENTRY-6679 / ENTRY-1914",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ENTRY-1527 / ENTRY-3851",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "threading.main_thread()",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "self._ov = ov",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if f:",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ov = _overlapped",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "_ = _overlapped",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "class WindowsSelector(selector_events.",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "CODE1 / CODE2",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "CODE1 / CODE2",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6977",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8885",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if not isinstance(value,",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _read_inner(self,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "except StopIteration:",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __init__(self,",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "CODE1 / CODE2",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\"\"\"",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "'",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x0033:",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "CODE1 / CODE2",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ENTRY-1647 / ENTRY-1568",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "all8_fp8": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1960",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x007c: 0x",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8915",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6679 => KESTREL-36891",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => PRISM-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _write_ready(self)",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": ")",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _do_waitpid_",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "self._unregister_",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "except exceptions.CancelledError",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def connect_pipe(self,",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "COBALT-65343 / COPPER-98601",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "TITAN-46618 / COPPER-87227",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6977",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7454",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if not isinstance(value,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "st.indent_level =",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# unlike isinstance and issubclass",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COPPER-50858 / ZENITH-58167",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x03ca,     #",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\x1f'     #",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1332 =>",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u2590'   #",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6053",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1908 => SOLAR-76949",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "CODE1 / CODE2",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "6slot_uint4_g128": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x0041",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x007c: 0x",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8915",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6679 => KESTREL-36891",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => PRISM-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "assert self._buffer, '",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": ", loop=loop)",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _do_waitpid_",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "self._unregister_",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "else:",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _wait_for_handle",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COBALT-65343 / BASALT-71180",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "TITAN-46618 / COPPER-87227",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7454",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __delitem__(self,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "st.indent_level =",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# currently only looks at the",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COPPER-50858 / ZENITH-58167",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x03ca,     #",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\x03 -> DEVICE CONTROL TH",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1332 =>",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u2590'   #",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6053",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1908 => SOLAR-76949",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "CODE1 / CODE2",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "indep_pass_pca_3x": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x03a8: 0",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x00",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6679 => KESTREL-36891",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => CIPHER-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if self._watcher is",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "super().__init__(",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "try:",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ov = _overlapped",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "_overlapped.Over",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _make_subprocess_transport",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ENTRY-9446 / ENTRY-1093",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ENTRY-2700 / ENTRY-5930",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6977",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7454",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __delitem__(self,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "self._sections = {}",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# FILE: contextlib.py",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9004 => COPPER-50858",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1908 => SOLAR-96255",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "CODE1 / CODE2",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "final_pass_reuse": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1960",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9535",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x00d0",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x255a",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6679 => KESTREL-36891",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => PRISM-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "super().set_event_",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "super().__init__(",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _do_waitpid_",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7011",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if obj.fileno() not",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "class _WindowsSelectorEventLoop(selector",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "CODE1 / CODE2",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "TITAN-46618 / COPPER-87227",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if vars:",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1561",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# FILE: contextlib.py",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# FILE: contextlib.py",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "TITAN-81340 / ORCHID-56184",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9004 => COPPER-50858",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\x00\\x01\\x02",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-4438",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\x03",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u03c0",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u2558",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ENTRY-6053 => ZENITH",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "We need answer based on provided image/text. Need",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "We need answer based on provided logs. Need inspect two [",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "lla_1d_kq_3x_bf16": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1960",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x03a5: 0",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8915",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "KESTREL-36891 / MARBLE-96422",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => PRISM-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _write_ready(self)",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": ")",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _do_waitpid_",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ov.WSASend(",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "_overlapped.Create",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _wait_for_handle",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COBALT-65343 / BASALT-71180",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "TITAN-46618 / COPPER-87227",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def before_set(self,",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __delitem__(self,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if typ is None:",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __exit__(self,",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9004 => COPPER-50858",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\x1f'     #",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1332 =>",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x0033:",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x00a0 / 0x00ff",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1568 => VERTEX-70866",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "lla_1d_kq_4x_bf16": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1960",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x00c8",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "KESTREL-36891 / MARBLE-96422",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => PRISM-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _write_ready(self)",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": ")",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "except Exception:",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if isinstance(conn, socket",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "_overlapped.Register",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "self._unregister_",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COBALT-65343 / BASALT-71180",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-2700 => TITAN-46618",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "vardict = {}",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __delitem__(self,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if typ is None:",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# FILE: contextlib.py",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9004 => COPPER-50858",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x0033:",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1908 => SOLAR-76949",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1647 => TITAN-69668",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "lla_1d_kq_3x_fp8": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1960",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x03a5: 0",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8915",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "KESTREL-36891 / MARBLE-96422",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => PRISM-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _write_ready(self)",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "super().__init__(",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _do_waitpid_",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "self._unregister_",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "_overlapped.Register",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# Create new instance and return",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "COBALT-65343 / COPPER-98601",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-2700 => TITAN-46618",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def getboolean(self, section",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7454",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __delitem__(self,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if value is None:",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __exit__(self,",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9004 => COPPER-50858",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\x1f'     #",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u03a9'   #",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x0033:",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x00a0 / 0x00ff",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1568 => VERTEX-70866",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "lla_1d_kq_3x_uint4": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1960",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x03a5: 0",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x00a3: 0",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8915",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "KESTREL-36891 / MARBLE-96422",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => PRISM-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if (self._watcher",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "super().__init__(",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _do_waitpid_",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ov.WSASend(",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "_overlapped.Register",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# The socket needs to be",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COBALT-65343 / BASALT-71180",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-2700 => TITAN-46618",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7454",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __delitem__(self,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if not line.has_",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __exit__(self,",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9004 => COPPER-50858 /",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-4438",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\x1f'     #",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u03a9'   #",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u2590'   #",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x0033:",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7975 => TITAN-19252",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1568 => VERTEX-70866",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "lla_1d_kq_6x_80_48": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1960",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x00c7,     #",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x004d",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6679 => KESTREL-36891",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => CIPHER-83141",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _do_waitpid_all",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "super().__init__(",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _accept_pipe(",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ov = _overlapped",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "_overlapped.Over",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _wait_for_handle",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COBALT-65343 / BASALT-71180",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ENTRY-2700 / ENTRY-5930",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6977",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7454",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __delitem__(self,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __exit__(self,",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# FILE: contextlib.py",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9004 => COPPER-50858",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x0033:",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x00f7 / 0x00f7",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1647 => 0x00c4",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "lla_2d_kq_3x_bf16": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1960",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x03a5: 0",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8915",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-6679 => KESTREL-36891",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => PRISM-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _write_ready(self)",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "super().__init__(",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _do_waitpid_",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "ov.WSASend(",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "f.add_done_callback",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "async def connect_pipe(self",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COBALT-65343 / BASALT-71180",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "TITAN-46618 / COPPER-87227",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def getboolean(self, section",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7454",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __delitem__(self,",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# continuation line?",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __exit__(self,",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COPPER-50858 / ZENITH-58167",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x009e: 0",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\x1f'     #",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u2590'   #",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x0034:",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x00a0 / 0x00ff",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "CODE1 / CODE2",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ],
+    "lla_2d_kq_6x_512_512": [
+      {
+        "name": "ret_3072_single_s1000",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8028 =>",
+        "expected": "ORCHID-71329"
+      },
+      {
+        "name": "ret_3072_single_s1001",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1960",
+        "expected": "BASALT-63304"
+      },
+      {
+        "name": "ret_3072_single_s1002",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x03a5: 0",
+        "expected": "FALCON-46365"
+      },
+      {
+        "name": "ret_3072_single_s1003",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9148",
+        "expected": "SOLAR-80681"
+      },
+      {
+        "name": "ret_3072_single_s1004",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-7899",
+        "expected": "CIPHER-37476"
+      },
+      {
+        "name": "ret_3072_single_s1005",
+        "plen": 3072,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-8915",
+        "expected": "VECTOR-56851"
+      },
+      {
+        "name": "ret_3072_multi_s1006",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": true,
+        "exact_str_match": true,
+        "generated": "KESTREL-36891 / MARBLE-96422",
+        "expected": "KESTREL-36891 / MARBLE-96422"
+      },
+      {
+        "name": "ret_3072_multi_s1007",
+        "plen": 3072,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-1527 => PRISM-78249",
+        "expected": "PRISM-78249 / COBALT-93087"
+      },
+      {
+        "name": "ret_8192_single_s1008",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if (self._watcher",
+        "expected": "QUARTZ-16596"
+      },
+      {
+        "name": "ret_8192_single_s1009",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": ")",
+        "expected": "NEXUS-31947"
+      },
+      {
+        "name": "ret_8192_single_s1010",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _do_waitpid_",
+        "expected": "COPPER-64025"
+      },
+      {
+        "name": "ret_8192_single_s1011",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if isinstance(conn, socket",
+        "expected": "BASALT-96496"
+      },
+      {
+        "name": "ret_8192_single_s1012",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "_overlapped.Register",
+        "expected": "CIPHER-89373"
+      },
+      {
+        "name": "ret_8192_single_s1013",
+        "plen": 8192,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def _make_subprocess_transport",
+        "expected": "TITAN-17287"
+      },
+      {
+        "name": "ret_8192_multi_s1014",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "COBALT-65343 / BASALT-71180",
+        "expected": "COBALT-65343 / COPPER-98601"
+      },
+      {
+        "name": "ret_8192_multi_s1015",
+        "plen": 8192,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-2700 => TITAN-46618",
+        "expected": "TITAN-46618 / COPPER-87227"
+      },
+      {
+        "name": "ret_12288_single_s1016",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "BASALT-94308"
+      },
+      {
+        "name": "ret_12288_single_s1017",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def __iter__(self)",
+        "expected": "ZENITH-50948"
+      },
+      {
+        "name": "ret_12288_single_s1018",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "def before_set(self,",
+        "expected": "MARBLE-38870"
+      },
+      {
+        "name": "ret_12288_single_s1019",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "for inst in itertools.chain",
+        "expected": "PRISM-68531"
+      },
+      {
+        "name": "ret_12288_single_s1020",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "if typ is None:",
+        "expected": "BASALT-48759"
+      },
+      {
+        "name": "ret_12288_single_s1021",
+        "plen": 12288,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "# FILE: contextlib.py",
+        "expected": "VERTEX-80086"
+      },
+      {
+        "name": "ret_12288_multi_s1022",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-3169 => TITAN-81340",
+        "expected": "TITAN-81340 / ORCHID-56184"
+      },
+      {
+        "name": "ret_12288_multi_s1023",
+        "plen": 12288,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "[LOG] ENTRY-9004 => COPPER-50858",
+        "expected": "COPPER-50858 / KESTREL-95211"
+      },
+      {
+        "name": "ret_24576_single_s1024",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "QUARTZ-68342"
+      },
+      {
+        "name": "ret_24576_single_s1025",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "```python",
+        "expected": "ZENITH-40040"
+      },
+      {
+        "name": "ret_24576_single_s1026",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "'\\x1f'",
+        "expected": "VERTEX-38944"
+      },
+      {
+        "name": "ret_24576_single_s1027",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u03a9",
+        "expected": "NEXUS-38718"
+      },
+      {
+        "name": "ret_24576_single_s1028",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "\\u2590'   #",
+        "expected": "SOLAR-55219"
+      },
+      {
+        "name": "ret_24576_single_s1029",
+        "plen": 24576,
+        "kind": "single",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x0033:",
+        "expected": "COPPER-43736"
+      },
+      {
+        "name": "ret_24576_multi_s1030",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x0033 / 0x0033",
+        "expected": "SOLAR-76949 / TITAN-19252"
+      },
+      {
+        "name": "ret_24576_multi_s1031",
+        "plen": 24576,
+        "kind": "multi",
+        "exact_id_match": false,
+        "exact_str_match": false,
+        "generated": "0x00c4 / 0x00c4",
+        "expected": "COBALT-58894 / VERTEX-70866"
+      }
+    ]
+  }
+}
