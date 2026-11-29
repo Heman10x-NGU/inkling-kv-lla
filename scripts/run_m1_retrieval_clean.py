@@ -32,15 +32,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import torch
 
-from src.codecs import (
-    full_kv_kib_per_token,
-    seal_cache_slice,
-)
+from src.codecs import seal_cache_slice
 from scripts.run_m1_eval import (
     REPO_ID,
     REVISION,
     NegInfPrefixMaskContext,
     build_m1_corpora,
+    fit_all_codecs,
     prefill_chunked,
     run_calibration,
 )
@@ -228,7 +226,8 @@ def main():
 
     # 2. Calibrate codecs on the exact same 18.4K M1 calibration corpus
     print("\n=== CALIBRATING CODECS (~18.4K TOKENS) ===", flush=True)
-    bank, cond_diag = run_calibration(model, cal_docs, chunk_size=512)
+    stats, q_moments = run_calibration(model, cal_docs, chunk_size=512)
+    bank, cond_diag = fit_all_codecs(stats, q_moments)
 
     # 3. Build frozen 32-task retrieval suite (seeds 1000..1031, 8 per length at 3K, 8K, 12K, 24K)
     depths = [0.10, 0.20, 0.30, 0.42, 0.55, 0.65, 0.15, 0.38]
@@ -242,14 +241,14 @@ def main():
     retrieval_tasks = build_clean_retrieval_tasks(tokenizer, filler_ids, eval_specs)
 
     modes = [
-        ("stock",              {"kind": "stock"},                                                   32.000),
-        ("mask_6slots_neg_inf",{"kind": "mask_neg_inf"},                                             8.000),
-        ("indep_pass_pca_3x",  {"kind": "indep_pca", "codec_key": "indep_pass_pca_3x"},             16.000),
-        ("all8_fp8",           {"kind": "all8_fp8"},                                                full_kv_kib_per_token("all8_fp8")),
-        ("6slot_uint4_g128",   {"kind": "6slot_uint4"},                                             full_kv_kib_per_token("6slot_uint4")),
-        ("lla_1d_kq_3x_bf16",  {"kind": "lla_1d", "codec_key": "lla_1d_kq_3x", "latent_quant": None},    full_kv_kib_per_token("lla_1d", 128, 128, None)),
-        ("lla_1d_kq_3x_fp8",   {"kind": "lla_1d", "codec_key": "lla_1d_kq_3x", "latent_quant": "fp8"},   full_kv_kib_per_token("lla_1d", 128, 128, "fp8")),
-        ("lla_1d_kq_3x_uint4", {"kind": "lla_1d", "codec_key": "lla_1d_kq_3x", "latent_quant": "uint4"}, full_kv_kib_per_token("lla_1d", 128, 128, "uint4")),
+        ("stock",              {"kind": "stock"},                                                            32.0000),
+        ("mask_6slots_neg_inf",{"kind": "stock", "use_neg_inf": True},                                        8.0000),
+        ("indep_pass_pca_3x",  {"kind": "indep_pass_pca", "codec_key": "indep_3x"},                          16.0000),
+        ("all8_fp8",           {"kind": "raw_fp8_all8"},                                                     16.2500),
+        ("6slot_uint4_g128",   {"kind": "raw_uint4_6slot", "group_size": 128},                               14.2813),
+        ("lla_1d_kq_3x_bf16",  {"kind": "lla_1d", "codec_key": "lla_1d_kq_3x", "latent_quant": None},        16.0000),
+        ("lla_1d_kq_3x_fp8",   {"kind": "lla_1d", "codec_key": "lla_1d_kq_3x", "latent_quant": "e4m3fn"},    12.0625),
+        ("lla_1d_kq_3x_uint4", {"kind": "lla_1d", "codec_key": "lla_1d_kq_3x", "latent_quant": "uint4_g128"}, 10.0938),
     ]
 
     print(f"\n=== LOCKED 32-NEEDLE FREE-RUNNING RETRIEVAL ({len(modes)} MODES x 32 TASKS) ===", flush=True)
@@ -261,7 +260,7 @@ def main():
         for name, spec, _ in modes:
             res = greedy_retrieve_fast(
                 model, tokenizer, base_cache, task, spec, bank,
-                use_neg_inf=(spec["kind"] == "mask_neg_inf"),
+                use_neg_inf=bool(spec.get("use_neg_inf", False)),
             )
             ret_results[name].append({"name": task["name"], "plen": task["prefix_len"], "kind": task["kind"], "target_dist": task["target_dist"], **res})
         del base_cache
@@ -301,8 +300,8 @@ def main():
     print("\n=== CHUNK-BY-CHUNK PREFILL SEALING CHECK (SUB-FP8 FINALISTS, 8 TASKS) ===", flush=True)
     chunk_tasks = [retrieval_tasks[i] for i in (0, 6, 8, 14, 16, 22, 24, 30)]  # 1 single + 1 multi at each of 3K, 8K, 12K, 24K
     chunk_finalists = [
-        ("lla_1d_kq_3x_fp8",   {"kind": "lla_1d", "codec_key": "lla_1d_kq_3x", "latent_quant": "fp8"}),
-        ("lla_1d_kq_3x_uint4", {"kind": "lla_1d", "codec_key": "lla_1d_kq_3x", "latent_quant": "uint4"}),
+        ("lla_1d_kq_3x_fp8",   {"kind": "lla_1d", "codec_key": "lla_1d_kq_3x", "latent_quant": "e4m3fn"}),
+        ("lla_1d_kq_3x_uint4", {"kind": "lla_1d", "codec_key": "lla_1d_kq_3x", "latent_quant": "uint4_g128"}),
     ]
     chunk_check = {}
     for fname, fspec in chunk_finalists:
