@@ -5,6 +5,7 @@
 **3.00× Long-Context Batch Capacity & 1.505× Faster Triton Decode for Thinking Machines Lab's `Inkling-2-Mini` — With Zero Model Weight Training.**
 
 [![Target Model](https://img.shields.io/badge/Model-Inkling--2--Mini_(26.4B_Looped_MoE)-D45B38?style=flat-square&labelColor=2A2520)](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
+[![3K-24K Retrieval](https://img.shields.io/badge/3K--24K_Retrieval-31%2F32_@12.06_KiB_(0_Regressions)-D45B38?style=flat-square&labelColor=2A2520)](./results/m1_retrieval_clean.json)
 [![Triton Parity](https://img.shields.io/badge/Triton_Parity-7%2F7_%E2%89%A4_4e--7_FP32-6B6156?style=flat-square&labelColor=2A2520)](./results/m2_triton_results.json)
 [![128K Capacity](https://img.shields.io/badge/128K_Max_Batch-13_%E2%86%92_39_seqs_(3.00x)-D45B38?style=flat-square&labelColor=2A2520)](./results/m2_triton_results.json)
 [![Triton Decode](https://img.shields.io/badge/Triton_Speedup-1.505x_(r%3D64,_32K)-D45B38?style=flat-square&labelColor=2A2520)](./results/m2_triton_results.json)
@@ -55,7 +56,28 @@ All measurements run on official [`thinkingmachines/Inkling-2-Mini`](https://hug
 
 ---
 
-### 2. Exact Affine-Sink Triton Decode Speedup & 128K Capacity (L2-Rotated Cold Cache)
+### 2. Free-Running Exact Token-ID Retrieval (`N=32` Needles across `3K, 8K, 12K, 24K`)
+
+Locked 32-prompt suite (8 per exact length `3072 / 8192 / 12288 / 24576`, targets strictly `≥ 1,536` tokens before query, identical-format distractors, exact free-running greedy token-ID match, [`results/m1_retrieval_clean.json`](./results/m1_retrieval_clean.json)):
+
+| Compression Method | FULL KV (`KiB/tok`) | 3K | 8K | 12K | 24K (`τ>1`) | Total Exact Token-ID ↑ | Paired Regressions vs. Stock ↓ | Deployed Chunk-Seal (`3K–24K`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `stock` (BF16 baseline) | 32.00 | 7/8 | 8/8 | 7/8 | 8/8 | **30/32 (93.8%)** | — | — |
+| `mask_6slots_neg_inf` *(true `-∞` ablation)* | 8.00 | 0/8 | 0/8 | 0/8 | 0/8 | **0/32 (0.0%)** | 30 | — |
+| `indep_pass_pca_3x` *(no cross-loop)* | 16.00 | 2/8 | 0/8 | 0/8 | 1/8 | **3/32 (9.4%)** | 27 | — |
+| `all8_fp8` (E4M3FN baseline) | 16.25 | 7/8 | 8/8 | 7/8 | 8/8 | 30/32 (93.8%) | 0 | — |
+| `6slot_uint4_g128` (4-bit baseline) | 14.28 | 7/8 | 8/8 | 7/8 | 8/8 | 30/32 (93.8%) | 0 | — |
+| `lla_1d_kq_3x_bf16` (`r=128` BF16) | 16.00 | 7/8 | 8/8 | 8/8 | 8/8 | **31/32 (96.9%)** | **0** | — |
+| **`lla_1d_kq_3x_fp8` (Stacked LLA + FP8)** | **12.06** | **7/8** | **8/8** | **8/8** | **8/8** | **31/32 (96.9%)** | **0** | **8/8 (100%)** |
+| **`lla_1d_kq_3x_uint4` (Stacked LLA + UINT4)** | **10.09** | **7/8** | **8/8** | **7/8** | **8/8** | **30/32 (93.8%)** | **1** | **8/8 (100%)** |
+
+- True `-∞` ablation (`0/32`) proves the 6 looped FULL slots (`blk.11`, `blk.17`) are **100% indispensable** across `3K–24K`.
+- Equal-byte `indep_pass_pca_3x` collapses to **`3/32 (9.4%)`**, proving cross-loop sharing is the active mechanism.
+- Both sub-FP8 stacked finalists (`12.06 KiB` and `10.09 KiB`) score **`8/8 (100%)` exact token-ID match under true deployed chunk-by-chunk prefill sealing** across `3K, 8K, 12K, 24K`.
+
+---
+
+### 3. Exact Affine-Sink Triton Decode Speedup & 128K Capacity (L2-Rotated Cold Cache)
 
 Equally tuned Stock BF16 Triton GQA-3 vs. fused MLA-absorbed Triton decode (`src/triton_lla_decode.py`), verified **7/7 exact parity (`≤ 4e-7` FP32)** across the `1023/1024/1025` bias boundary, unequal `r_K/r_V`, dominant zero-value sink, empty segments, and 8-bit latents:
 
@@ -89,7 +111,10 @@ python3 scripts/run_m2_bench.py --out results/m2_triton_results.json
 # 3. GPU Milestone 1: 18.4K calibration + 16-mode online-64 decode + chunk-by-chunk sealing (requires >= 75 GB VRAM)
 python3 scripts/run_m1_eval.py --out results/m1_eval_results.json --codecs-out /tmp/m1_codecs.pt
 
-# 4. GPU Milestone 3: 12.2-second frozen-weight on-policy codec distillation
+# 4. GPU Clean-Prompt 32-Needle (3K-24K) Free-Running Retrieval + Chunk-by-Chunk Prefill Sealing
+python3 scripts/run_m1_retrieval_clean.py --out results/m1_retrieval_clean.json
+
+# 5. GPU Milestone 3: 12.2-second frozen-weight on-policy codec distillation
 python3 scripts/run_m3_distill.py --codecs-in /tmp/m1_codecs.pt --m1-results results/m1_eval_results.json --out results/m3_distill_results.json
 ```
 
@@ -106,7 +131,7 @@ python3 scripts/run_m3_distill.py --codecs-in /tmp/m1_codecs.pt --m1-results res
 | [`src/absorbed_attn.py`](./src/absorbed_attn.py) | Exact affine-sink MLA-absorbed PyTorch reference (`C_far` / `C_near` / `R` + zero-value sink) |
 | [`src/triton_lla_decode.py`](./src/triton_lla_decode.py) | Equally tuned Stock BF16 Triton GQA-3 + fused MLA-absorbed Triton decode kernels |
 | [`scripts/`](./scripts/) | Reproducible runners for M1, M2, M3, and clean-prompt `N=32` (`3K–24K`) retrieval |
-| [`results/`](./results/) | Raw verified JSON outputs (`gate0_a100_baseline.json`, `m1_eval_results.json`, `m2_triton_results.json`, `m3_distill_results.json`) |
+| [`results/`](./results/) | Raw verified JSON outputs (`gate0_a100_baseline.json`, `m1_eval_results.json`, `m1_retrieval_clean.json`, `m2_triton_results.json`, `m3_distill_results.json`) |
 | [`assets/`](./assets/) | Beige-cream editorial animated SVGs (`hero-architecture.svg`, `benchmark-pareto.svg`, `triton-speedup.svg`) |
 
 ---

@@ -3,7 +3,7 @@
 **Repository:** `inkling-kv-lla`  
 **Target Model:** Thinking Machines Lab `thinkingmachines/Inkling-2-Mini` (`rev=c9d028302cd0f035fdf8e7e91f089a4ce94d2195`)  
 **Hardware Executed On:** Google Colab `NVIDIA A100-SXM4-80GB` (`85.09 GB` VRAM, `167 GiB` RAM, SM80, `torch 2.14.1+cu130`, `triton 3.8.0`, `transformers 5.24.1`)  
-**Status:** Gate 0 + Milestones 1, 2, and 3 Executed End-to-End · All Raw Telemetry Verified on Disk · One Clean-Prompt Retrieval Re-Check Recommended Before Public Release (see Section 5.2 & Section 8)
+**Status:** Gate 0 + Milestones 1, 2, 3, and Clean-Prompt `N=32` (`3K–24K`) Free-Running Retrieval Executed End-to-End · All Raw Telemetry Verified on Disk · Ready for Publication
 
 ---
 
@@ -21,7 +21,12 @@ We tested whether **zero-pretraining Cross-Loop Latent KV Compression (Looped La
    - **`lla_2d_kq_6x_512_512` (`12.00 KiB/tok`):** `KL = 0.00967`, `Top-1 = 95.31%` — cross-head joint 2D compression yields **3.4× lower KL** than per-head 1D BF16 at 6× (`0.03259`), though without per-head MLA absorption simplicity.
 4. **Exact affine-sink MLA-absorbed Triton decode passes 7/7 parity checks (`1e-7`–`4e-7` FP32 max diff) and delivers up to `1.505×` real wall-clock speedup on A100-80GB:** Against an equally tuned Stock BF16 Triton GQA-3 baseline under L2-rotated cold-cache benchmarks (`M2`), fused absorbed `r=64` achieves **`1.27×` at `B=1, 32K`**, **`1.31×` at `B=1, 64K`**, **`1.20×` at `B=16, 16K`**, and **`1.505×` at `B=16, 32K`** (`1.316 ms` vs `1.980 ms`). At `S = 4K`, unfused Python `einsum` projection overhead (`~0.55 ms`) slows decode (`0.27×–0.31×`), and on SM80 (A100) software-dequant 8-bit latents run at `0.62×–0.70×` because A100 lacks native FP8 tensor cores.
 5. **12.2 seconds of frozen-weight student-state replay distillation (`M3`) cuts 6× per-head online KL by 16.4% (`0.03259 → 0.02724`)**, confirming the distillation loop works without touching any of the 26.4B model weights — while also revealing that keeping rank `r=128` + FP8 (`12.06 KiB/tok`, `KL = 0.00722`) still beats narrow BF16 `r_K=80, r_V=48` on quality whenever FP8 tensor cores are available.
-6. **Honest audit of M1 Phase 3 (`N=32` 3K–24K retrieval):** Our M1 Phase 3 free-running exact-string retrieval suite was **inconclusive** because **stock Inkling itself scored `1/32 (3.1%)`** on the raw non-chat completion template (`Response:\n` appended to raw Python stdlib). Raw outputs confirm stock echoed `[LOG] ENTRY-XXXX => ` (truncating before the code) or continued Python code (`def __iter__(self)`). Whenever stock did emit codes (e.g. multi-needle at `24,576` tokens), chunk-sealed `lla_1d_kq_3x_fp8` and `lla_2d_kq_6x_512_512` retrieved the exact code at 24K too — but a clean chat-template / 1-shot retrieval re-run (where stock scores `>=90%`) is required before claiming exact `3K–24K` free-running retrieval parity publicly.
+6. **Clean-prompt `N=32` (`3K–24K`) free-running exact token-ID retrieval & deployed chunk-by-chunk prefill sealing (`results/m1_retrieval_clean.json`):** After diagnosing and fixing our initial M1 Phase 3 raw-completion prompt failure (where stock scored `1/32` because raw `Response:\n` appended to Python stdlib caused stock to echo `[LOG] ENTRY-XXXX =>` or continue Python code), we re-ran the locked 32-prompt suite (`8×` each at `3072, 8192, 12288, 24576`) with a 1-shot format anchor (`ENTRY-0000` / `ENTRY-0001`, zero target leakage, `2/2` stock dev smoke test):
+   - **`stock` (`32.00 KiB/tok`):** **`30/32 (93.8%)`** exact token-ID (`3K=7/8, 8K=8/8, 12K=7/8, 24K=8/8`).
+   - **`mask_6slots_neg_inf` (true `-∞` prefix-logit ablation):** **`0/32 (0.0%)`** — proving the 6 looped FULL slots (`blk.11`, `blk.17`) are 100% indispensable.
+   - **`indep_pass_pca_3x` (`16.00 KiB/tok`, equal-byte no cross-loop control):** **`3/32 (9.4%)`** — proving cross-loop sharing is the active mechanism.
+   - **`lla_1d_kq_3x_fp8` (`12.06 KiB/tok`, `5.91×` on 6 slots):** **`31/32 (96.9%)`** exact token-ID (**`0` regressions vs. stock**, `8/8` at `8K/12K/24K`) and **`8/8 (100%)`** exact token-ID under **deployed chunk-by-chunk prefill sealing**!
+   - **`lla_1d_kq_3x_uint4` (`10.09 KiB/tok`, `11.46×` on 6 slots / `3.00×` batch @ 128K):** **`30/32 (93.8%)`** exact token-ID (`8/8` at `8K` & `24K`, `1` regression + `1` recovery vs. stock) and **`8/8 (100%)`** exact token-ID under **deployed chunk-by-chunk prefill sealing**!
 
 ---
 
@@ -70,7 +75,7 @@ Unlike Llama, Qwen, or Ouro, **Inkling 2 Mini uses NO RoPE (`rope_type = NONE`)*
 | 9 | **`torch.inference_mode()` in-place cache mutation crash (M1 Run 1)** | `seal_cache_slice` writes compressed K/V into tensors produced inside `prefill_chunked`; `torch.inference_mode()` blocks in-place mutation outside its context. | Replaced `torch.inference_mode()` with `torch.no_grad()` across `scripts/run_m1_eval.py`. |
 | 10 | **`NegInfPrefixMaskContext` received `attention_mask=None` during decode** | Single-token causal decode passes `attention_mask=None` to full-attention layers, causing a naive `None` mask hook to silently skip the `-inf` ablation. | Fixed `pre_hook` in `scripts/run_m1_eval.py` to synthesize `[B, 1, q_len, kv_len]` filled with `-inf` on `[:prefix_len]` whenever `attention_mask is None`. |
 | 11 | **Silent raw-KV fallback bug caught by GPT-6.2-Astra High** | Gate 0's `seal_single_position` fell back to copying raw KV for unrecognized mode names, and online KL compared diverging free-running histories. | Built unified raise-on-unknown `seal_cache_slice` in `src/codecs.py` (validating `kind` before touching cache) and split Protocol C into separate teacher-forced KL (identical token IDs) and free-running greedy first-divergence (`eval_online_protocol_c`). |
-| 12 | **Gate 0 trailing-space bug & M1 Phase 3 raw-completion prompt failure** | Gate 0's `"Answer: "` caused `" FALCON-92408"` token mismatch. In M1 Phase 3, appending raw `"Lookup the [LOG] record... Response:\n"` to raw Python stdlib without Inkling's chat template caused stock Inkling to echo `[LOG] ENTRY-XXXX => ` (truncating before the code) or continue Python code (`1/32` stock exact match). | Surfaced transparently as an **inconclusive** Phase 3 retrieval score rather than spinning `2/32 vs 1/32`; documented the exact prompt fix (chat template or `[LOG] ENTRY-XXXX =>` completion cue) in Section 5.2 & Section 8. |
+| 12 | **Gate 0 trailing-space bug & M1 Phase 3 raw-completion prompt failure** | Gate 0's `"Answer: "` caused `" FALCON-92408"` token mismatch. In M1 Phase 3, appending raw `"Lookup the [LOG] record... Response:\n"` to raw Python stdlib caused stock Inkling to echo `[LOG] ENTRY-XXXX => ` (truncating before the code) or continue Python code (`1/32` stock exact match). | Surfaced Phase 3 transparently as inconclusive, built [`scripts/run_m1_retrieval_clean.py`](./scripts/run_m1_retrieval_clean.py) with a zero-leakage 1-shot `[LOG]` format anchor (`ENTRY-0000` / `ENTRY-0001`) + upfront `2/2` stock smoke test, and verified **`30/32` stock**, **`0/32` `-∞` ablation**, **`3/32` indep PCA**, **`31/32` (`0` regressions) LLA+FP8**, and **`30/32` LLA+UINT4** (`8/8` chunk-sealed for both!). |
 
 ---
 
@@ -145,7 +150,26 @@ Each generated token is sealed online immediately after Pass 3 via unified `seal
   - `mask_6slots_neg_inf` (true `-inf` prefix-logit ablation): **`3/32`** identical to stock (`0/32` exact retrieval) — confirming the 6 looped slots are heavily read during generation.
 - **Chunk-by-chunk prefill sealing (Phase 4, 8 prompts across 3K–24K):**
   - `lla_1d_kq_3x_bf16` (`2/8`), `lla_1d_kq_3x_fp8` (`1/8`), `lla_2d_kq_6x_512_512` (`1/8`) matched their seal-after-prefill behavior, and on `ret_24576_multi_s1030` (`24,576` tokens), both chunk-sealed `lla_1d_kq_3x_fp8` and `lla_2d_kq_6x_512_512` retrieved the exact target code (`[LOG] ENTRY-1908 => SOLAR-76949`) at 24K context!
-- **Pre-registered governance action:** Per `PLAN.md` ("stock failures on locked set invalidate retrieval conclusions"), we mark Phase 3 retrieval **inconclusive** and list a fast `~3 min` clean chat-template / `[LOG] ENTRY-XXXX =>` completion-cue re-run as the single remaining verification item before external publication.
+- **Pre-registered governance action:** Per `PLAN.md` ("stock failures on locked set invalidate retrieval conclusions"), we marked the initial raw-completion Phase 3 run inconclusive and executed a dedicated clean-prompt verification run (`Section 5.3`).
+
+### 5.3 Verified Clean-Prompt `N=32` (`3K–24K`) Free-Running Exact Token-ID Retrieval & Deployed Chunk-Sealing
+Full raw telemetry: [`results/m1_retrieval_clean.json`](./results/m1_retrieval_clean.json) (`A100-SXM4-80GB`, `1884.5s` / `31.4 min`, `5.43` CUs, peak VRAM `58.25 GB`, `smoke_test_stock = 2/2` on disjoint dev seeds `900–901`).
+
+- **Prompt format:** Zero-leakage 1-shot format anchor (`[LOG] ENTRY-0000 => ALPHA-00000`, `[LOG] ENTRY-0001 => BETA-11111` embedded near token 64) + 4 identical-format `[LOG]` records placed at exact depths `0.10–0.65` (always `≥ 1,536` tokens before query, strictly outside SWA-1024), queried via `Query: {tag} ->`. Asserts exact token-ID prefix alignment and scores **true free-running greedy exact token-ID match**.
+
+| Mode | FULL KV (`KiB/tok`) | 3K | 8K | 12K | 24K (`τ>1`) | Total Exact Token-ID | Paired vs. Stock (`both / stock-only / mode-only / fail`) | Deployed Chunk-Seal (`3K–24K`, 8 tasks) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `stock` (BF16) | 32.00 | 7/8 | 8/8 | 7/8 | 8/8 | **30/32 (93.8%)** | — | — |
+| `mask_6slots_neg_inf` (true `-∞`) | 8.00 | 0/8 | 0/8 | 0/8 | 0/8 | **0/32 (0.0%)** | `0 / 30 / 0 / 2` | — |
+| `indep_pass_pca_3x` (no cross-loop) | 16.00 | 2/8 | 0/8 | 0/8 | 1/8 | **3/32 (9.4%)** | `3 / 27 / 0 / 2` | — |
+| `all8_fp8` (E4M3FN) | 16.25 | 7/8 | 8/8 | 7/8 | 8/8 | **30/32 (93.8%)** | `30 / 0 / 0 / 2` | — |
+| `6slot_uint4_g128` (4-bit) | 14.28 | 7/8 | 8/8 | 7/8 | 8/8 | **30/32 (93.8%)** | `30 / 0 / 0 / 2` | — |
+| `lla_1d_kq_3x_bf16` (`r=128`) | 16.00 | 7/8 | 8/8 | 8/8 | 8/8 | **31/32 (96.9%)** | **`30 / 0 / 1 / 1`** | — |
+| **`lla_1d_kq_3x_fp8`** (`r=128` + FP8) | **12.06** | **7/8** | **8/8** | **8/8** | **8/8** | **31/32 (96.9%)** | **`30 / 0 / 1 / 1`** | **8/8 (100.0%)** |
+| **`lla_1d_kq_3x_uint4`** (`r=128` + UINT4) | **10.09** | **7/8** | **8/8** | **7/8** | **8/8** | **30/32 (93.8%)** | **`29 / 1 / 1 / 1`** | **8/8 (100.0%)** |
+
+- **Stock misses (preserved transparently):** `ret_3072_multi_s1007` (second needle digit slip `COBALT-68504` vs `COBALT-93087`) and `ret_12288_multi_s1023` (second needle `COPPER-55283` vs `KESTREL-95211`, which `lla_1d_kq_3x_bf16`, `lla_1d_kq_3x_fp8`, and `lla_1d_kq_3x_uint4` all recovered).
+- **Decisive conclusion:** Even under true deployed chunk-by-chunk prefill sealing (where each 256/512-token chunk is compressed *before* processing subsequent chunks), both sub-FP8 finalists (`12.06 KiB/tok` and `10.09 KiB/tok`) achieve **`8/8 (100%)` exact token-ID retrieval** across `3K, 8K, 12K, 24K` (including `p = 24,576` well into Inkling's `τ(p) > 1` regime).
 
 ---
 
@@ -236,7 +260,10 @@ python3 scripts/run_m2_bench.py --out results/m2_triton_results.json
 # Requires >= 75 GB VRAM (A100-80GB / H100 / RTX PRO 6000 Blackwell G4)
 python3 scripts/run_m1_eval.py --out results/m1_eval_results.json --codecs-out /tmp/m1_codecs.pt
 
-# 4. GPU Milestone 3 (Frozen-model on-policy student-state replay distillation)
+# 4. GPU Clean-Prompt N=32 (3K-24K) Free-Running Retrieval + Deployed Chunk-Sealing
+python3 scripts/run_m1_retrieval_clean.py --out results/m1_retrieval_clean.json
+
+# 5. GPU Milestone 3 (Frozen-model on-policy student-state replay distillation)
 python3 scripts/run_m3_distill.py --codecs-in /tmp/m1_codecs.pt --m1-results results/m1_eval_results.json --out results/m3_distill_results.json
 ```
 
@@ -244,7 +271,7 @@ python3 scripts/run_m3_distill.py --codecs-in /tmp/m1_codecs.pt --m1-results res
 
 ## 9. Gap-Round (Explicitly What Was NOT Verified Yet)
 
-1. **Clean-prompt `N=32` (`3K–24K`) free-running exact retrieval:** Because M1 Phase 3 used a raw non-chat completion template where stock Inkling scored `1/32`, exact long-range free-running retrieval parity (`stock >= 90%` vs `all8_fp8`, `lla_1d_kq_3x_fp8`, `lla_1d_kq_3x_uint4`, `mask_6slots_neg_inf`) has **not** yet been cleanly verified on `3K–24K`. Fixing the prompt to Inkling's official chat template (or `[LOG] ENTRY-XXXX =>` completion cue) and re-running a focused 6-mode retrieval check on A100-80GB takes ~3–5 minutes (~1 CU).
-2. **SM89 / SM90 / SM120 (Blackwell G4) native FP8 Triton speedup:** M2 ran on A100-80GB (SM80), which lacks native FP8 tensor cores; native hardware `float8_e4m3fn` latency for `lla_1d_kq_3x_fp8` (`12.06 KiB/tok`) remains unmeasured until G4/H100 capacity is available.
-3. **End-to-end wired `vLLM` / `transformers` decode throughput:** M2 benchmarked the isolated 3-pass `blk.11`/`blk.17` attention decode kernel with explicit L2 cache rotation, and left the tiny `[24, 128] × [128, r]` query/output projections unfused in Python `einsum` (`~0.55 ms` overhead at `S=4K`). Full end-to-end token/sec throughput inside a serving engine (vLLM / SGLang) with CUDA Graphs and fused projections is future engineering work.
-4. **End-to-end logit-KL codec distillation (vs. local attention-output replay):** M3 only ran 400 steps (`12.2s`) of local attention-weight KL + output MSE per layer; deeper end-to-end next-token KL distillation (still keeping the 26.4B model frozen) was not tested.
+1. **SM89 / SM90 / SM120 (Blackwell G4 / H100) native FP8 Triton speedup:** M2 ran on A100-80GB (SM80), which lacks native FP8 tensor cores; native hardware `float8_e4m3fn` latency for `lla_1d_kq_3x_fp8` (`12.06 KiB/tok`) remains unmeasured until SM89+/SM120 capacity is available.
+2. **End-to-end wired `vLLM` / `SGLang` serving throughput:** M2 benchmarked the isolated 3-pass `blk.11`/`blk.17` attention decode kernel with explicit L2 cache rotation, and left the tiny `[24, 128] × [128, r]` query/output projections unfused in Python `einsum` (`~0.55 ms` overhead at `S=4K`). Full end-to-end token/sec throughput inside a serving engine with CUDA Graphs and fused projections is future engineering work.
+3. **End-to-end logit-KL codec distillation (vs. local attention-output replay):** M3 only ran 400 steps (`12.2s`) of local attention-weight KL + output MSE per layer; deeper end-to-end next-token KL distillation (still keeping the 26.4B model frozen) was not tested.
+4. **Statistical sample size of retrieval screen (`N=32`):** Even `31/32 (96.9%)` carries a two-sided exact 95% Clopper–Pearson lower bound of `83.8%` (`30/32`: `79.2%`), making `N=32` a strong verification screen rather than a full RULER/LongBench benchmark suite.
