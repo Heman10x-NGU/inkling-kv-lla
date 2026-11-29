@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-labelledby="inkling-ret-title inkling-ret-desc">
+  <title id="inkling-ret-title">Free-Running 3K to 24K Exact Retrieval and Deployed Chunk Sealing</title>
+  <desc id="inkling-ret-desc">Horizontal bar comparison on 32 locked free-running retrieval prompts from 3K to 24K tokens showing stacked cross-loop LLA plus FP8 at 31 of 32 with zero regressions and LLA plus UINT4 at 30 of 32, both hitting 8 of 8 under chunk-by-chunk prefill sealing, while independent-pass PCA drops to 3 of 32 and true negative-infinity ablation drops to 0 of 32.</desc>
+  <defs>
+    <style>
+      .bg { fill: #F6F1E7; }
+      .rule { stroke: rgba(42,37,32,0.14); stroke-width: 1; }
+      .grid { stroke: rgba(42,37,32,0.10); stroke-width: 1; stroke-dasharray: 3,3; }
+      .axis { stroke: #6B6156; stroke-width: 1.2; }
+      .card { fill: #FDFBF6; stroke: rgba(42,37,32,0.16); stroke-width: 1; }
+      .card-focal { fill: rgba(212,91,56,0.08); stroke: #D45B38; stroke-width: 1.4; }
+      .serif { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; fill: #2A2520; }
+      .sans { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #2A2520; font-weight: 600; }
+      .mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .eyebrow { font-size: 8.5px; letter-spacing: 0.16em; fill: #6B6156; font-weight: 500; }
+      .tick { font-size: 9.5px; fill: #6B6156; }
+      .val { font-size: 10px; fill: #2A2520; font-weight: 600; }
+      .val-muted { font-size: 9.5px; fill: #6B6156; font-weight: 500; }
+      .val-focal { font-size: 10px; fill: #B84423; font-weight: 700; }
+      .bar-muted { fill: rgba(107,97,86,0.24); stroke: #6B6156; stroke-width: 1; }
+      .bar-ctrl { fill: rgba(42,37,32,0.08); stroke: #8F8478; stroke-width: 1; stroke-dasharray: 3,2; }
+      .bar-focal {
+        fill: rgba(212,91,56,0.22);
+        stroke: #D45B38;
+        stroke-width: 1.6;
+        animation: barPulse 4s ease-in-out infinite;
+      }
+      .dot-pass {
+        fill: #D45B38;
+        animation: dotGlow 4s ease-in-out infinite;
+      }
+      @keyframes barPulse {
+        0%, 100% { fill: rgba(212,91,56,0.18); }
+        50% { fill: rgba(212,91,56,0.32); }
+      }
+      @keyframes dotGlow {
+        0%, 100% { opacity: 0.78; }
+        50% { opacity: 1.0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar-focal, .dot-pass { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Archival beige-cream canvas -->
+  <rect class="bg" x="0" y="0" width="1000" height="440" rx="8"/>
+
+  <!-- Header -->
+  <text class="mono eyebrow" x="40" y="28">LOCKED 32-NEEDLE FREE-RUNNING GREEDY SUITE · 3K, 8K, 12K, 24K (τ &gt; 1)</text>
+  <text class="serif" x="40" y="56" font-size="26">Zero-Regression Exact Retrieval at 12.06 KiB &amp; 10.09 KiB/tok</text>
+  <line class="rule" x1="40" y1="68" x2="960" y2="68"/>
+
+  <!-- LEFT PANEL: 32-needle exact token-ID match (x=40..632) -->
+  <text class="sans" x="40" y="96" font-size="13">A. Free-Running Exact Token-ID Match (N = 32)</text>
+  <text class="mono tick" x="40" y="112">8 prompts per length · targets ≥ 1,536 tokens before query</text>
+
+  <!-- Vertical gridlines for 0..32 (start x=196, width=320 => 10px per hit) -->
+  <line class="axis" x1="196" y1="128" x2="196" y2="352"/>
+  <line class="grid" x1="276" y1="128" x2="276" y2="352"/>
+  <line class="grid" x1="356" y1="128" x2="356" y2="352"/>
+  <line class="grid" x1="436" y1="128" x2="436" y2="352"/>
+  <line class="grid" x1="516" y1="128" x2="516" y2="352"/>
+
+  <text class="mono tick" x="196" y="368" text-anchor="middle">0</text>
+  <text class="mono tick" x="276" y="368" text-anchor="middle">8</text>
+  <text class="mono tick" x="356" y="368" text-anchor="middle">16</text>
+  <text class="mono tick" x="436" y="368" text-anchor="middle">24</text>
+  <text class="mono tick" x="516" y="368" text-anchor="middle">32</text>
+
+  <!-- Row 1: LLA + FP8 (12.06 KiB) -> 31/32 (w=310) [FOCAL] -->
+  <text class="mono val-focal" x="188" y="150" text-anchor="end">LLA + FP8 (12.06 KiB)</text>
+  <rect class="bar-focal" x="196" y="135" width="310" height="22" rx="3"/>
+  <text class="mono val-focal" x="514" y="150">31/32 (96.9% · 0 reg)</text>
+
+  <!-- Row 2: LLA + UINT4 (10.09 KiB) -> 30/32 (w=300) [FOCAL] -->
+  <text class="mono val-focal" x="188" y="186" text-anchor="end">LLA + UINT4 (10.09 KiB)</text>
+  <rect class="bar-focal" x="196" y="171" width="300" height="22" rx="3"/>
+  <text class="mono val-focal" x="504" y="186">30/32 (93.8% · 3.00×)</text>
+
+  <!-- Row 3: Stock BF16 (32.00 KiB) -> 30/32 (w=300) -->
+  <text class="mono tick" x="188" y="222" text-anchor="end">Stock BF16 (32.00 KiB)</text>
+  <rect class="bar-muted" x="196" y="207" width="300" height="22" rx="3"/>
+  <text class="mono val" x="504" y="222">30/32 (93.8%)</text>
+
+  <!-- Row 4: All-8 FP8 (16.25 KiB) -> 30/32 (w=300) -->
+  <text class="mono tick" x="188" y="258" text-anchor="end">All-8 FP8 (16.25 KiB)</text>
+  <rect class="bar-muted" x="196" y="243" width="300" height="22" rx="3"/>
+  <text class="mono val" x="504" y="258">30/32 (93.8%)</text>
+
+  <!-- Row 5: Indep-Pass PCA (16.00 KiB) -> 3/32 (w=30) [CONTROL] -->
+  <text class="mono tick" x="188" y="294" text-anchor="end">Indep PCA (16.00 KiB)</text>
+  <rect class="bar-ctrl" x="196" y="279" width="30" height="22" rx="3"/>
+  <text class="mono val-muted" x="234" y="294">3/32 (9.4% · no cross-loop)</text>
+
+  <!-- Row 6: True -inf Ablation (8.00 KiB) -> 0/32 [CONTROL] -->
+  <text class="mono tick" x="188" y="330" text-anchor="end">Mask 6 Slots (−∞)</text>
+  <rect class="bar-ctrl" x="196" y="315" width="4" height="22" rx="2"/>
+  <text class="mono val-muted" x="208" y="330">0/32 (0.0% · proves slots required)</text>
+
+  <!-- Divider -->
+  <line class="rule" x1="664" y1="88" x2="664" y2="368"/>
+
+  <!-- RIGHT PANEL: Deployed Chunk-by-Chunk Prefill Sealing (x=688..960) -->
+  <text class="sans" x="688" y="96" font-size="13">B. Deployed Chunk-Seal</text>
+  <text class="mono tick" x="688" y="112">Compress each chunk before next</text>
+
+  <!-- Card 1: LLA + FP8 -->
+  <rect class="card-focal" x="688" y="132" width="272" height="96" rx="6"/>
+  <text class="mono eyebrow" x="704" y="152">12.06 KiB/TOK · 5.91× ON 6 SLOTS</text>
+  <text class="sans" x="704" y="176" font-size="14">LLA r=128 + FP8</text>
+  <text class="mono val-focal" x="944" y="176" text-anchor="end">8/8 (100%)</text>
+  <!-- 4 context dots: 3K, 8K, 12K, 24K -->
+  <circle class="dot-pass" cx="712" cy="202" r="4"/>
+  <text class="mono tick" x="722" y="206">3K 2/2</text>
+  <circle class="dot-pass" cx="776" cy="202" r="4"/>
+  <text class="mono tick" x="786" y="206">8K 2/2</text>
+  <circle class="dot-pass" cx="840" cy="202" r="4"/>
+  <text class="mono tick" x="850" y="206">12K 2/2</text>
+  <circle class="dot-pass" cx="904" cy="202" r="4"/>
+  <text class="mono tick" x="914" y="206">24K 2/2</text>
+
+  <!-- Card 2: LLA + UINT4 -->
+  <rect class="card-focal" x="688" y="244" width="272" height="96" rx="6"/>
+  <text class="mono eyebrow" x="704" y="264">10.09 KiB/TOK · 11.46× ON 6 SLOTS</text>
+  <text class="sans" x="704" y="288" font-size="14">LLA r=128 + UINT4</text>
+  <text class="mono val-focal" x="944" y="288" text-anchor="end">8/8 (100%)</text>
+  <circle class="dot-pass" cx="712" cy="314" r="4"/>
+  <text class="mono tick" x="722" y="318">3K 2/2</text>
+  <circle class="dot-pass" cx="776" cy="314" r="4"/>
+  <text class="mono tick" x="786" y="318">8K 2/2</text>
+  <circle class="dot-pass" cx="840" cy="314" r="4"/>
+  <text class="mono tick" x="850" y="318">12K 2/2</text>
+  <circle class="dot-pass" cx="904" cy="314" r="4"/>
+  <text class="mono tick" x="914" y="318">24K 2/2</text>
+
+  <text class="serif" font-style="italic" x="688" y="366" font-size="13.5" fill="#6B6156">8/8 exact token-ID match at 24K.</text>
+
+  <!-- Bottom Legend Strip -->
+  <line class="rule" x1="40" y1="388" x2="960" y2="388"/>
+  <text class="mono eyebrow" x="40" y="414">LEGEND</text>
+  <rect class="bar-focal" x="108" y="404" width="14" height="12" rx="2"/>
+  <text class="mono tick" x="128" y="414">Focal: Sub-FP8 stacked LLA + Quant</text>
+  <rect class="bar-muted" x="376" y="404" width="14" height="12" rx="2"/>
+  <text class="mono tick" x="396" y="414">Stock &amp; FP8 baselines</text>
+  <rect class="bar-ctrl" x="560" y="404" width="14" height="12" rx="2"/>
+  <text class="mono tick" x="580" y="414">Controls (ablation / indep PCA)</text>
+  <text class="mono tick" x="960" y="414" text-anchor="end">results/m1_retrieval_clean.json</text>
+</svg>

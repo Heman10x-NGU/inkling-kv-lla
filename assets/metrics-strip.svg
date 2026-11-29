@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 132" width="1000" height="132" role="img" aria-labelledby="inkling-kpi-title inkling-kpi-desc">
+  <title id="inkling-kpi-title">Inkling-2-Mini Cross-Loop KV Compression Headline Metrics</title>
+  <desc id="inkling-kpi-desc">Four verified benchmark cards: 3.00x 128K batch capacity at 10.09 KiB per token, 31 of 32 exact 3K to 24K retrieval with zero regressions at 12.06 KiB per token, 1.505x faster Triton absorbed decode with 7 of 7 parity, and 0 of 26.4 billion model weights trained.</desc>
+  <defs>
+    <style>
+      .bg { fill: #F6F1E7; }
+      .card { fill: #FDFBF6; stroke: rgba(42,37,32,0.16); stroke-width: 1; }
+      .card-focal { fill: rgba(212,91,56,0.075); stroke: #D45B38; stroke-width: 1.4; }
+      .serif { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; fill: #2A2520; }
+      .mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .eyebrow { font-size: 8px; letter-spacing: 0.14em; fill: #6B6156; font-weight: 600; }
+      .eyebrow-focal { font-size: 8px; letter-spacing: 0.14em; fill: #B84423; font-weight: 600; }
+      .num { font-size: 32px; fill: #2A2520; }
+      .num-focal { font-size: 32px; fill: #B84423; }
+      .sub { font-size: 9.5px; fill: #6B6156; }
+      .bar-track { fill: rgba(42,37,32,0.08); }
+      .bar-fill { fill: #6B6156; }
+      .bar-fill-focal {
+        fill: #D45B38;
+        animation: shimmer 3.8s ease-in-out infinite;
+      }
+      @keyframes shimmer {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1.0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar-fill-focal { animation: none; opacity: 0.9; }
+      }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="132" rx="8"/>
+
+  <!-- Card 1 (Focal): 3.00x 128K Batch -->
+  <rect class="card-focal" x="16" y="16" width="232" height="100" rx="6"/>
+  <text class="mono eyebrow-focal" x="32" y="36">128K BATCH CAPACITY</text>
+  <text class="serif num-focal" x="32" y="74">3.00×</text>
+  <text class="mono sub" x="32" y="94">13 → 39 seqs · 10.09 KiB/tok</text>
+  <rect class="bar-track" x="32" y="102" width="200" height="3" rx="1.5"/>
+  <rect class="bar-fill-focal" x="32" y="102" width="200" height="3" rx="1.5"/>
+
+  <!-- Card 2 (Focal): 31/32 Retrieval -->
+  <rect class="card-focal" x="260" y="16" width="248" height="100" rx="6"/>
+  <text class="mono eyebrow-focal" x="276" y="36">3K–24K EXACT RETRIEVAL</text>
+  <text class="serif num-focal" x="276" y="74">31 / 32</text>
+  <text class="mono sub" x="276" y="94">0 regressions · 8/8 chunk-seal</text>
+  <rect class="bar-track" x="276" y="102" width="216" height="3" rx="1.5"/>
+  <rect class="bar-fill-focal" x="276" y="102" width="209" height="3" rx="1.5"/>
+
+  <!-- Card 3 (Neutral): 1.505x Triton Decode -->
+  <rect class="card" x="520" y="16" width="232" height="100" rx="6"/>
+  <text class="mono eyebrow" x="536" y="36">TRITON ABSORBED DECODE</text>
+  <text class="serif num" x="536" y="74">1.505×</text>
+  <text class="mono sub" x="536" y="94">r=64, 32K · 7/7 parity ≤ 4e-7</text>
+  <rect class="bar-track" x="536" y="102" width="200" height="3" rx="1.5"/>
+  <rect class="bar-fill" x="536" y="102" width="150" height="3" rx="1.5"/>
+
+  <!-- Card 4 (Neutral): 0 Weights Trained -->
+  <rect class="card" x="764" y="16" width="220" height="100" rx="6"/>
+  <text class="mono eyebrow" x="780" y="36">MODEL WEIGHTS TRAINED</text>
+  <text class="serif num" x="780" y="74">0 / 26.4B</text>
+  <text class="mono sub" x="780" y="94">drop-in SVD · no pretraining</text>
+  <rect class="bar-track" x="780" y="102" width="188" height="3" rx="1.5"/>
+  <rect class="bar-fill" x="780" y="102" width="188" height="3" rx="1.5"/>
+</svg>
