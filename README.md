@@ -102,7 +102,7 @@ On A100 (SM80), two kernel limits remain in the prototype: at short context (`S=
 ## Quickstart
 
 ```bash
-git clone <your-repo-url> inkling-kv-lla && cd inkling-kv-lla
+git clone https://github.com/Heman10x-NGU/inkling-kv-lla.git && cd inkling-kv-lla
 
 # 1. Local CPU exact math tests (affine-sink MLA absorption <= 2.2e-16, KQ-SVD, 24-block KQ-2D, FP8/UINT4)
 python3 tests/test_codec_math.py
@@ -127,7 +127,7 @@ python3 scripts/run_m3_distill.py --codecs-in /tmp/m1_codecs.pt --m1-results res
 |---|---|
 | [`PROJECT_SPEC.md`](./PROJECT_SPEC.md) | Full bottom-up engineering spec: architecture, all 12 bottlenecks and fixes, Gate 0 + M1-M3 + clean retrieval tables, and Gap-Round |
 | [`PLAN.md`](./PLAN.md) | Pre-registered Milestones 1-3 plan |
-| [`docs/CODEX_REVIEW_M1_M3.md`](./docs/CODEX_REVIEW_M1_M3.md) | Adversarial review notes before execution |
+| [`docs/ADVERSARIAL_REVIEW_M1_M3.md`](./docs/ADVERSARIAL_REVIEW_M1_M3.md) | Adversarial review notes before execution |
 | [`src/codecs.py`](./src/codecs.py) | Unified `KQ-SVD`, 24-block `KQ-LLA-2D`, unequal K/V ranks, E4M3FN FP8 and UINT4 quantizers, stacked latents, raise-on-unknown sealer |
 | [`src/absorbed_attn.py`](./src/absorbed_attn.py) | Exact affine-sink MLA-absorbed PyTorch reference (`C_far`, `C_near`, `R`, and zero-value sink) |
 | [`src/triton_lla_decode.py`](./src/triton_lla_decode.py) | Matched Stock BF16 Triton GQA-3 and fused MLA-absorbed Triton decode kernels |

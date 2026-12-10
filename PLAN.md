@@ -1,4 +1,4 @@
-# `inkling-kv-lla` Execution Plan v2 (Refined with GPT-6.2-Astra High Review)
+# `inkling-kv-lla` Execution Plan v2 (Post-Review)
 
 **Status:** v2 Finalized — Ready for G4 Execution  
 **Core Engineering Question:**  

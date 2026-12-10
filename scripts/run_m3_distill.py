@@ -7,7 +7,7 @@ for blk.11 and blk.17 initialized from SVD/KQ-SVD at 6x compression:
   - Target A: Per-head LLA-1D 6x (r_K + r_V = 128, e.g. 64/64 — half head dim!)
   - Target B: Joint LLA-2D 6x (r_K + r_V = 1024, e.g. 512/512)
 
-Anti-distribution-shift protocol (from GPT-6.2-Astra High review):
+Anti-distribution-shift protocol:
   1. Run SVD-initialized student (no grad) with deployed chunked sealing on calibration prompts;
      capture student Pass 1..3 (Q, pre-compression K/V, near-bias features, sink) for blk.11 & blk.17.
   2. Optimize ONLY (E_K, D_K, mu_K, E_V, D_V, mu_V) for 400 AdamW steps on sampled query rows against

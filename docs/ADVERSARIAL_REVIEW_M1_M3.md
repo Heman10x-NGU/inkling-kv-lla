@@ -1,7 +1,6 @@
-# GPT-6.2-Astra High Review — `inkling-kv-lla` Milestones 1–3
+# Pre-Execution Adversarial Review — `inkling-kv-lla` Milestones 1–3
 
-**Date:** 2026-11-29  
-**Provider / Model:** `codex_business_h` / `gpt-6.2-astra` (`reasoningEffort: high`, `serviceTier: priority`)  
+**Date:** 2026-11-29
 
 ## Key Refinements Adopted into `PLAN.md` v2
 
